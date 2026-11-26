@@ -1,0 +1,35 @@
+{
+  "nodes": 370,
+  "edges": 523,
+  "sequential_edges": 369,
+  "cross_links": 154,
+  "cross_links_gap_gt_25": 134,
+  "unmatched_edges": 0,
+  "trajectory_length_m": 80.54,
+  "mean_step_m": 0.218,
+  "max_step_m": 0.489,
+  "max_step_between_ids": [
+    267,
+    268
+  ],
+  "longest_cross_link_m": 1.46,
+  "nodes_not_on_free_cells": 2,
+  "map_size_cells": [
+    313,
+    210
+  ],
+  "map_size_m": [
+    15.65,
+    10.5
+  ],
+  "cells_free": 35885,
+  "cells_occupied": 5396,
+  "cells_unknown": 24449,
+  "route_deviation_mean_m": 0.114,
+  "route_deviation_max_m": 0.712,
+  "nodes_off_route_gt_0.3m": 47,
+  "off_route_node_ids": [
+    200,
+    263
+  ]
+}
