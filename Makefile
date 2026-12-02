@@ -1,5 +1,9 @@
 # Each README step is a make target. `make help` lists them.
 DC := docker compose
+# X0: ROS 2 release and image names. sim = this laptop (compose service dev); robot = the X2's PC2 (no simulator).
+DISTRO      := humble
+SIM_IMAGE   := x2nav:$(DISTRO)
+ROBOT_IMAGE := x2nav:$(DISTRO)-robot
 
 # Host IDs passed to Docker: files stay yours; the GPU is reachable without root.
 export USER_UID   := $(shell id -u)
@@ -34,22 +38,32 @@ OBS_X = $(shell awk 'BEGIN{print $(OX) + ($(X))}')
 OBS_Y = $(shell awk 'BEGIN{print $(OY) + ($(Y))}')
 
 # Run a command inside the container, with ROS 2 and our workspace (once built) sourced.
-ROS = $(DC) exec dev bash -c 'source /opt/ros/jazzy/setup.bash; \
+ROS = $(DC) exec dev bash -c 'source /opt/ros/$(DISTRO)/setup.bash; \
       [ -f install/setup.bash ] && source install/setup.bash; $(1)'
 
-.PHONY: help build up down clean log stop shell versions sim teleop rviz ws square mapping auto-map save-map nav go runs obstacle block-door clear-obstacle
+.PHONY: help build build-robot arm64-setup build-arm64 up down clean log stop shell versions sim teleop rviz ws square mapping auto-map save-map nav go runs obstacle block-door clear-obstacle
 help:      ## list the targets
-	@grep -E '^[a-z-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
-build:     ## build the Docker image and print its size
+	@grep -E '^[a-z0-9-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
+build:     ## X0: build the laptop image (sim target: robot + Gazebo Fortress, RViz, teleop) and print its size
 	$(DC) build
-	docker images x2nav:jazzy
+	docker images $(SIM_IMAGE)
+build-robot: ## X0: build the robot image (no simulator) for this laptop's processor and print its size
+	docker build --target robot -f docker/Dockerfile -t $(ROBOT_IMAGE) \
+	  --build-arg USER_UID=$(USER_UID) --build-arg USER_GID=$(USER_GID) .
+	docker images $(ROBOT_IMAGE)
+arm64-setup: ## X0: once per boot, let Docker run arm64 programs through QEMU emulation (needed by build-arm64)
+	docker run --privileged --rm tonistiigi/binfmt:qemu-v9.2.2 --install arm64
+build-arm64: ## X0: build the robot image for the X2's PC2 (arm64), emulated, and print its platform and size (slow)
+	docker buildx build --platform linux/arm64 --target robot -f docker/Dockerfile -t $(ROBOT_IMAGE)-arm64 --load .
+	docker image inspect $(ROBOT_IMAGE)-arm64 --format 'arm64 image: {{.Os}}/{{.Architecture}}, {{.Size}} bytes'
 up:        ## start the container and allow its windows on your screen
 	xhost +local:docker
 	$(DC) up -d
 down:      ## stop the container
 	$(DC) down
-clean:     ## remove the container and the image built here (next start needs make build)
+clean:     ## remove the container and the images built here (next start needs make build)
 	$(DC) down --rmi local
+	-docker image rm $(ROBOT_IMAGE) $(ROBOT_IMAGE)-arm64
 log:       ## status of the container, its CPU and RAM use, and the simulations running in it
 	$(DC) ps -a
 	@ids=$$($(DC) ps -q); \
@@ -63,10 +77,13 @@ stop:      ## stop any simulation still running in the container (e.g. after clo
 	  pkill -KILL -f "$(SIM_PROCS)"; echo "Simulation processes stopped."'
 shell:     ## open a shell inside the container
 	$(DC) exec dev bash
-versions:  ## print the exact versions for the README
+versions:  ## X0: print the exact versions for the README: host, Ubuntu, ROS 2, middleware, Gazebo, main packages
 	@echo "Host: $$(lsb_release -ds) · $$(docker --version)"
 	@$(call ROS,. /etc/os-release; echo "Container: $$PRETTY_NAME · ROS 2 $$ROS_DISTRO"; \
-	  gz sim --version | head -1; dpkg-query -W ros-jazzy-turtlebot3-gazebo ros-jazzy-ros-gz-sim)
+	  echo "Middleware: $${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp (Humble default)}"; \
+	  echo "Simulator: Gazebo Fortress $$(ign gazebo --versions 2>/dev/null | head -1)"; \
+	  dpkg-query -W ros-$(DISTRO)-ros-gz-sim ros-$(DISTRO)-slam-toolbox ros-$(DISTRO)-nav2-amcl \
+	    ros-$(DISTRO)-pointcloud-to-laserscan ros-$(DISTRO)-rmw-fastrtps-cpp)
 sim: stop  ## Q1.1: Burger in the House world (4 ms physics step). GUI=0: no window; X= Y=: spawn position
 	$(call ROS,ros2 launch /ws/launch/sim.launch.py gui:=$(GUI) x_pose:=$(X) y_pose:=$(Y))
 teleop:    ## Q1.2: drive the robot with the keyboard (/cmd_vel is TwistStamped here)

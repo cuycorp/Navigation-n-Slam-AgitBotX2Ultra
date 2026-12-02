@@ -2,6 +2,8 @@
 
 For this task, a TurtleBot3 Burger was selected to map and navigate the TurtleBot3 House, an office-like world built for this robot, in a ROS 2 simulation that runs in Docker.
 
+> **Branch `X2Ultra`.** This branch moves the project to the AgiBot X2 Ultra, slice by slice: X0–X8 in simulation, then R0–R5 on the real robot. It uses ROS 2 Humble, the release the robot runs, so the image is `x2nav:humble`. The TurtleBot tasks below need ROS 2 Jazzy: run them on `main` (`git checkout main`). On this branch their `make` targets stop working until the X2 slices replace them. The X2 steps are in [X2 Ultra extension](#x2-ultra-extension).
+
 ## Index
 
 - [System Requirements](#system-requirements)
@@ -12,6 +14,8 @@ For this task, a TurtleBot3 Burger was selected to map and navigate the TurtleBo
   - [2.3 Navigation](#23-navigation)
   - [2.4 Precise arrival](#24-precise-arrival)
   - [2.5 Unexpected obstacle](#25-unexpected-obstacle)
+- [X2 Ultra extension](#x2-ultra-extension)
+  - [X0 Image: robot and sim targets](#x0-image-robot-and-sim-targets)
 - [Exact versions](#exact-versions)
 - [Repository layout](#repository-layout)
 - [Available commands](#available-commands)
@@ -160,6 +164,78 @@ Drop a box that isn't in the map on the robot's path, and watch Nav2 drive aroun
    make obstacle
    ```
 
+## X2 Ultra extension
+
+Branch `X2Ultra`. The plan has 9 simulation slices (X0–X8), then 6 real-robot slices (R0–R5); each section below is added when its slice is done.
+
+### X0 Image: robot and sim targets
+
+One Dockerfile, [docker/Dockerfile](docker/Dockerfile), builds 2 images from 2 targets:
+
+| Image | Target | Contents | Runs on |
+|---|---|---|---|
+| `x2nav:humble` | `sim` | ROS 2 Humble, Nav2 (11 packages, map server included), slam_toolbox, `pointcloud_to_laserscan`, Gazebo Fortress, RViz, teleop | This laptop |
+| `x2nav:humble-robot` | `robot` | The same without Gazebo, RViz and teleop | The X2's development computer (PC2, arm64) |
+
+The middleware is Humble's default, Fast DDS, the one the robot uses.
+
+1. Build the laptop image. It prints its size at the end:
+
+   ```bash
+   make build
+   ```
+
+2. Start the container:
+
+   ```bash
+   make up
+   ```
+
+3. Print the versions. Expect Ubuntu 22.04, ROS 2 humble, `rmw_fastrtps_cpp` and Gazebo Fortress 6:
+
+   ```bash
+   make versions
+   ```
+
+4. Build the robot image for this laptop's processor, to compare its size with the laptop image:
+
+   ```bash
+   make build-robot
+   ```
+
+5. Let Docker run arm64 programs through QEMU emulation. Needed once after each reboot; it starts a privileged container that registers the emulator in the kernel:
+
+   ```bash
+   make arm64-setup
+   ```
+
+6. Build the robot image for arm64, the processor of the X2's PC2. It runs emulated, so it is slower than step 4. It ends by printing `linux/arm64` and the image size:
+
+   ```bash
+   make build-arm64
+   ```
+
+If any `make` target prints `not found: "/opt/ros/jazzy/local_setup.bash"`, the workspace was last built on `main`. Rebuild it under Humble:
+
+```bash
+make ws
+```
+
+Measured with `make versions` and `docker images` on 2026-12-02:
+
+| Component | Version or size |
+|---|---|
+| Container OS | Ubuntu 22.04.5 LTS |
+| ROS 2 | Humble |
+| Middleware | `rmw_fastrtps_cpp` 6.2.11 (Fast DDS, Humble default) |
+| Simulator | Gazebo Fortress 6.18.0 (`ros-humble-ros-gz-sim` 0.244.27) |
+| slam_toolbox | 2.6.10 |
+| Nav2 (`nav2_amcl`) | 1.1.20 |
+| `pointcloud_to_laserscan` | 2.0.1 |
+| `x2nav:humble` (laptop) | 3.19 GB |
+| `x2nav:humble-robot` (this laptop's processor) | 1.78 GB |
+| `x2nav:humble-robot-arm64` (PC2) | 1.67 GB; `make build-arm64` took 9 min 39 s, emulated |
+
 ## Exact versions
 
 Measured with `make versions` on 2026-11-08.
@@ -185,7 +261,10 @@ Run them from the repository folder. `make help` prints the same list.
 | Command | Functionality | When to use it |
 |---|---|---|
 | `make help` | Lists the available targets | Whenever you forget a command |
-| `make build` | Builds the Docker image and prints its size | Once after cloning, and after any change to `docker/Dockerfile` |
+| `make build` | Builds the laptop image (`x2nav:humble`, the `sim` target) and prints its size | Once after cloning, and after any change to `docker/Dockerfile` |
+| `make build-robot` | Builds the robot image (`x2nav:humble-robot`, no simulator) for this laptop's processor and prints its size | To check the robot image builds, and to compare sizes (X0) |
+| `make arm64-setup` | Registers QEMU so Docker can run arm64 programs (privileged container) | Once after each reboot, before `make build-arm64` |
+| `make build-arm64` | Builds the robot image for arm64 (`x2nav:humble-robot-arm64`), emulated, and prints its platform and size | To prove the image builds for the X2's PC2 (X0), and after any change to the `robot` target |
 | `make up` | Starts the container and allows its windows on your screen | Before any other target, after a reboot or a `make down` |
 | `make sim` | Starts the robot in the House world, with the Gazebo window | To see the simulated world (task 2.1) |
 | `make sim GUI=0` | Same, without the Gazebo window, about twice as fast | For long runs, when you don't need to see the world |
@@ -206,6 +285,6 @@ Run them from the repository folder. `make help` prints the same list.
 | `make shell` | Opens a terminal inside the container, with ROS 2 ready | To run `ros2` commands (topics, nodes) |
 | `make log` | Shows the container's status, its CPU and RAM use, and the simulation processes running | To check what is running, or to measure resource use |
 | `make stop` | Stops any simulation still running in the container | After closing a terminal without `Ctrl+C`. `make sim` runs it first |
-| `make versions` | Prints the exact versions of the host, container, ROS 2 and Gazebo | To fill in or check the [Exact versions](#exact-versions) table |
+| `make versions` | Prints the exact versions of the host, container, ROS 2, middleware, Gazebo and the main packages | To fill in or check the [Exact versions](#exact-versions) table |
 | `make down` | Stops and removes the container (the image stays) | When you're done for the day, to free its memory |
-| `make clean` | Removes the container and the image | To free 3 GB of disk, or to test a fresh install. The next start needs `make build` |
+| `make clean` | Removes the container and the images built on this branch (laptop, robot, robot arm64) | To free disk space, or to test a fresh install. The next start needs `make build` |

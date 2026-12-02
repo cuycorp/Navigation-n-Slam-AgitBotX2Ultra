@@ -5,17 +5,18 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      target: sim                       # X0: the laptop image (robot + Gazebo Fortress, RViz, teleop)
       args:
         USER_UID: ${USER_UID:-1000}
         USER_GID: ${USER_GID:-1000}
-    image: x2nav:jazzy
+    image: x2nav:humble                 # X0: Humble on this branch; main keeps x2nav:jazzy
     init: true                          # tini as PID 1: cleans up stopped simulation processes (P-005)
     network_mode: host                  # ROS 2 discovery works as on the host
     ipc: host                           # DDS shared-memory transport
     environment:
       - DISPLAY=${DISPLAY:-:0}          # windows (Gazebo, later RViz) on your screen
       - QT_X11_NO_MITSHM=1
-      - ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST   # keep ROS traffic off the office Wi-Fi
+      - ROS_LOCALHOST_ONLY=1            # keep ROS traffic off the office Wi-Fi (Humble has no ROS_AUTOMATIC_DISCOVERY_RANGE)
     group_add:                          # non-root access to the GPU device files
       - ${VIDEO_GID:-44}
       - ${RENDER_GID:-1000}             # no "render" group on the host: your own group (harmless)
