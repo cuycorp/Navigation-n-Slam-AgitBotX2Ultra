@@ -17,3 +17,7 @@ log/
 # Python caches
 __pycache__/
 *.pyc
+
+# X1: AgiBot X2 URDF and meshes (downloaded by make model) and the generated standing model
+models/agibot_x2_urdf/
+models/x2_ultra/

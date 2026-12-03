@@ -18,6 +18,8 @@
   <exec_depend>nav2_simple_commander</exec_depend>
   <!-- Q4.1: Gazebo's true poses arrive as TFMessage (ground_truth) -->
   <exec_depend>tf2_msgs</exec_depend>
+  <!-- X2: McLocomotionVelocity, published by velocity_adapter and read by mc_sim (src/aimdk_msgs) -->
+  <exec_depend>aimdk_msgs</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>

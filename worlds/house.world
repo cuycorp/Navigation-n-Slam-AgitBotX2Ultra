@@ -1,9 +1,14 @@
 <?xml version="1.0"?>
 <!--
-  Copy of turtlebot3_gazebo 2.3.7 worlds/turtlebot3_house.world (ROS 2 Jazzy).
-  Only change: physics step 1 ms -> 4 ms (1000 -> 250 steps per simulated second).
-  Why: at 1 ms the simulation ran at 0.10-0.15x real time on this laptop; 4 ms gave 0.62x (P-007).
-  4 ms is enough for a wheeled robot at 0.2 m/s (0.8 mm per step).
+  X1: the TurtleBot3 House world for Gazebo Fortress (branch X2Ultra).
+  Based on turtlebot3_gazebo 2.3.7 worlds/turtlebot3_house.world, as on main, with:
+    - physics step 4 ms instead of 1 ms (P-007 on main: 1 ms ran at 0.10-0.15x real time on this laptop);
+    - Fortress plugin names (ignition-gazebo-*-system, ignition::gazebo::systems::*) instead of Harmonic's
+      (gz-sim-*-system, gz::sim::systems::*);
+    - no Sensors or IMU system yet: the X2 has no simulated sensor until X3;
+    - no <ode> solver block and no <gui> camera: Fortress runs DART by default, which ignores the ODE
+      settings, and the camera pose was Gazebo Classic's;
+    - the house from models/turtlebot3_house in this repository (launch/sim.launch.py adds models/ to the path).
 -->
 <sdf version="1.8">
   <world name="default">
@@ -11,55 +16,14 @@
       <shadows>0</shadows>
     </scene>
 
-    <gui fullscreen='0'>
-      <camera name='user_camera'>
-        <pose frame=''>0.319654 -0.235002 9.29441 0 1.5138 0.009599</pose>
-        <view_controller>orbit</view_controller>
-        <projection_type>perspective</projection_type>
-      </camera>
-    </gui>
-
     <physics type="ode">
-      <real_time_update_rate>250.0</real_time_update_rate>  <!-- was 1000.0 -->
-      <max_step_size>0.004</max_step_size>                  <!-- was 0.001 -->
+      <real_time_update_rate>250.0</real_time_update_rate>
+      <max_step_size>0.004</max_step_size>
       <real_time_factor>1</real_time_factor>
-      <ode>
-        <solver>
-          <type>quick</type>
-          <iters>150</iters>
-          <precon_iters>0</precon_iters>
-          <sor>1.400000</sor>
-          <use_dynamic_moi_rescaling>1</use_dynamic_moi_rescaling>
-        </solver>
-        <constraints>
-          <cfm>0.00001</cfm>
-          <erp>0.2</erp>
-          <contact_max_correcting_vel>2000.000000</contact_max_correcting_vel>
-          <contact_surface_layer>0.01000</contact_surface_layer>
-        </constraints>
-      </ode>
     </physics>
-    <plugin
-      filename="gz-sim-physics-system"
-      name="gz::sim::systems::Physics">
-    </plugin>
-    <plugin
-      filename="gz-sim-user-commands-system"
-      name="gz::sim::systems::UserCommands">
-    </plugin>
-    <plugin
-      filename="gz-sim-scene-broadcaster-system"
-      name="gz::sim::systems::SceneBroadcaster">
-    </plugin>
-    <plugin
-      filename="gz-sim-sensors-system"
-      name="gz::sim::systems::Sensors">
-      <render_engine>ogre2</render_engine>
-    </plugin>
-    <plugin
-      filename="gz-sim-imu-system"
-      name="gz::sim::systems::Imu">
-    </plugin>
+    <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
 
     <include>
       <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>

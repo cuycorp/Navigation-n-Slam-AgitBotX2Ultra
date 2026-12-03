@@ -4,6 +4,12 @@ DC := docker compose
 DISTRO      := humble
 SIM_IMAGE   := x2nav:$(DISTRO)
 ROBOT_IMAGE := x2nav:$(DISTRO)-robot
+# X1: AgiBot's open-source X2 URDF (Mulan PSL v2), pinned commit; v1.3.0 = robots with the "X2 Ultra" nameplate.
+URDF_REPO   := AgibotTech/agibot_x2_urdf
+URDF_COMMIT := 575cc6b988f976c23550e0db85aa1e5475d3652d
+URDF_DIR    := models/agibot_x2_urdf
+# A literal comma, for commands passed through $(call ROS,...), which splits its arguments on commas.
+comma := ,
 
 # Host IDs passed to Docker: files stay yours; the GPU is reachable without root.
 export USER_UID   := $(shell id -u)
@@ -14,14 +20,15 @@ export RENDER_GID := $(or $(shell getent group render | cut -d: -f3),$(USER_GID)
 
 # Gazebo window on (1) or off (0): make sim GUI=0
 GUI ?= 1
-# Robot spawn position in the world. Default: the stock House spawn (the map origin, "reception").
+# Robot spawn position in the world. Default: reception, 0.3 m south of main's spawn (-2.0, -0.5):
+# there the X2's arms were 0.25 m from Wall_108 and it drifted; here it has 0.55 m clearance (P-X15).
 # For the square test use an open spot: make sim X=2.0 Y=-2.0 (1.7 m clear all around, measured).
 X ?= -2.0
-Y ?= -0.5
+Y ?= -0.8
 
 # Simulation processes that can outlive a closed terminal. The [x] brackets stop pkill from
 # matching its own command line.
-SIM_PROCS := [r]os2 launch|[g]z sim|[p]arameter_bridge|[r]obot_state_publisher|[r]viz2|[s]quare_driver|[a]sync_slam_toolbox_node|[a]uto_map|[m]ap_server|[a]mcl|[p]lanner_server|[c]ontroller_server|[b]ehavior_server|[b]t_navigator|[v]elocity_smoother|[l]ifecycle_manager|[g]o_to|[g]round_truth|[a]rrival_runs
+SIM_PROCS := [r]os2 launch|[i]gn gazebo|[g]z sim|[c]reate -world|[p]arameter_bridge|[r]obot_state_publisher|[r]viz2|[s]quare_driver|[a]sync_slam_toolbox_node|[a]uto_map|[m]ap_server|[a]mcl|[p]lanner_server|[c]ontroller_server|[b]ehavior_server|[b]t_navigator|[v]elocity_smoother|[l]ifecycle_manager|[g]o_to|[g]round_truth|[a]rrival_runs|[v]elocity_adapter|[m]c_sim
 
 # Name of the map files in maps/: make save-map MAP=house
 MAP ?= house
@@ -41,7 +48,7 @@ OBS_Y = $(shell awk 'BEGIN{print $(OY) + ($(Y))}')
 ROS = $(DC) exec dev bash -c 'source /opt/ros/$(DISTRO)/setup.bash; \
       [ -f install/setup.bash ] && source install/setup.bash; $(1)'
 
-.PHONY: help build build-robot arm64-setup build-arm64 up down clean log stop shell versions sim teleop rviz ws square mapping auto-map save-map nav go runs obstacle block-door clear-obstacle
+.PHONY: help build build-robot arm64-setup build-arm64 up down clean log stop shell versions model pose rtf sim teleop rviz ws square mapping auto-map save-map nav go runs obstacle block-door clear-obstacle
 help:      ## list the targets
 	@grep -E '^[a-z0-9-]+:.*## ' Makefile | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
 build:     ## X0: build the laptop image (sim target: robot + Gazebo Fortress, RViz, teleop) and print its size
@@ -84,14 +91,28 @@ versions:  ## X0: print the exact versions for the README: host, Ubuntu, ROS 2, 
 	  echo "Simulator: Gazebo Fortress $$(ign gazebo --versions 2>/dev/null | head -1)"; \
 	  dpkg-query -W ros-$(DISTRO)-ros-gz-sim ros-$(DISTRO)-slam-toolbox ros-$(DISTRO)-nav2-amcl \
 	    ros-$(DISTRO)-pointcloud-to-laserscan ros-$(DISTRO)-rmw-fastrtps-cpp)
-sim: stop  ## Q1.1: Burger in the House world (4 ms physics step). GUI=0: no window; X= Y=: spawn position
+model:     ## X1: download AgiBot's X2 URDF v1.3.0 (pinned, 112 MB of meshes) and generate the standing model
+	@if [ ! -f $(URDF_DIR)/X2_URDF-v1.3.0/x2_ultra.urdf ]; then \
+	  echo "Downloading $(URDF_REPO) at $(URDF_COMMIT) ..."; mkdir -p $(URDF_DIR) && \
+	  curl -sSfL https://codeload.github.com/$(URDF_REPO)/tar.gz/$(URDF_COMMIT) | tar -xz -C $(URDF_DIR) \
+	    --strip-components=1 agibot_x2_urdf-$(URDF_COMMIT)/X2_URDF-v1.3.0 agibot_x2_urdf-$(URDF_COMMIT)/LICENSE; \
+	else echo "$(URDF_DIR) already downloaded"; fi
+	$(call ROS,python3 models/make_x2_model.py)
+pose:      ## X1: print the X2's true pose in Gazebo (make sim must be running); twice, 60 s apart, to check drift
+	$(call ROS,ign model -m x2_ultra -p | tail -n 7)
+rtf:       ## X1: print the simulation's real-time factor, averaged over 10 s (make sim must be running)
+	$(call ROS,timeout 10 ign topic -e -t /stats | grep real_time_factor | \
+	  awk "{s+=\$$2; n++} END {if (n) printf \"real-time factor: %.2f (mean of %d samples)\n\"$(comma) s/n$(comma) n}")
+sim: stop  ## X1: the X2 Ultra standing in the House world (Gazebo Fortress). GUI=0: no window; X= Y=: spawn position
 	$(call ROS,ros2 launch /ws/launch/sim.launch.py gui:=$(GUI) x_pose:=$(X) y_pose:=$(Y))
-teleop:    ## Q1.2: drive the robot with the keyboard (/cmd_vel is TwistStamped here)
+teleop:    ## X2: drive the X2 with the keyboard (Twist on /cmd_vel; Shift+J/L: sideways)
 	$(call ROS,ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args \
-	  -p stamped:=true -p frame_id:=base_footprint -p speed:=0.2 -p turn:=1.0 -p use_sim_time:=true)
-rviz:      ## Q1.2: RViz with the robot, its frames, the LiDAR scan and odometry
+	  -p speed:=0.3 -p turn:=0.5 -p use_sim_time:=true)
+mc-echo:   ## X2: show the commands the adapter sends to AgiBot's motion controller (make sim must be running)
+	$(call ROS,ros2 topic echo --qos-reliability best_effort /aima/mc/locomotion/velocity)
+rviz:      ## X1: RViz with the X2 model and its frames, fixed frame base_footprint
 	$(call ROS,rviz2 -d /ws/config/view.rviz --ros-args -p use_sim_time:=true)
-ws:        ## Q1.2: build our ROS 2 package (src/x2_nav) with colcon
+ws:        ## X2: build our ROS 2 packages (src/x2_nav, src/aimdk_msgs) with colcon
 	$(call ROS,colcon build --symlink-install)
 square:    ## Q1.2: run square_driver: a 1 m square, open loop (start with: make sim X=2.0 Y=-2.0)
 	$(call ROS,ros2 run x2_nav square_driver --ros-args -p use_sim_time:=true)

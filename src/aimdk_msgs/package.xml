@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  X2: AgiBot's message package, cut down to the definitions this project uses (README.md).
+  The name must stay "aimdk_msgs": on Humble, a message type is identified by package name, message name
+  and fields, so these unchanged definitions are the same types as on the robot.
+-->
+<package format="3">
+  <name>aimdk_msgs</name>
+  <version>1.1.0</version>
+  <description>Subset of AgiBot AimDK X2 v1.1.0 aimdk_msgs: 14 of 121 interface definitions, copied unchanged.</description>
+  <maintainer email="cuycorp@gmail.com">Francesca Camarena</maintainer>
+  <!-- AgiBot's package.xml declares no licence ("TODO: License declaration"); see README.md and P-X04. -->
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <!-- X2: generates the Python and C++ code from the .msg/.srv files -->
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <!-- X2: builtin_interfaces/Time, the only outside type the 14 files use -->
+  <depend>builtin_interfaces</depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

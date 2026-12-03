@@ -25,6 +25,8 @@ setup(
             'go_to = x2_nav.go_to:main',                  # Q3.2
             'ground_truth = x2_nav.ground_truth:main',    # Q4.1
             'arrival_runs = x2_nav.arrival_runs:main',    # Q4.2
+            'velocity_adapter = x2_nav.velocity_adapter:main',  # X2: /cmd_vel -> AgiBot MC
+            'mc_sim = x2_nav.mc_sim:main',                # X2: simulated MC -> Gazebo
         ],
     },
 )

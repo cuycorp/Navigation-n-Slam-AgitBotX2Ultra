@@ -16,6 +16,8 @@ For this task, a TurtleBot3 Burger was selected to map and navigate the TurtleBo
   - [2.5 Unexpected obstacle](#25-unexpected-obstacle)
 - [X2 Ultra extension](#x2-ultra-extension)
   - [X0 Image: robot and sim targets](#x0-image-robot-and-sim-targets)
+  - [X1 The X2 Ultra standing in the House world](#x1-the-x2-ultra-standing-in-the-house-world)
+  - [X2 Motion through AgiBot's velocity message](#x2-motion-through-agibots-velocity-message)
 - [Exact versions](#exact-versions)
 - [Repository layout](#repository-layout)
 - [Available commands](#available-commands)
@@ -236,6 +238,90 @@ Measured with `make versions` and `docker images` on 2026-12-02:
 | `x2nav:humble-robot` (this laptop's processor) | 1.78 GB |
 | `x2nav:humble-robot-arm64` (PC2) | 1.67 GB; `make build-arm64` took 9 min 39 s, emulated |
 
+### X1 The X2 Ultra standing in the House world
+
+The robot is AgiBot's own URDF, v1.3.0 (the "X2 Ultra" nameplate), from [AgibotTech/agibot_x2_urdf](https://github.com/AgibotTech/agibot_x2_urdf) at a pinned commit, licence Mulan PSL v2. It is downloaded by `make model`, not stored in git. [models/make_x2_model.py](models/make_x2_model.py) turns it into a standing model:
+
+- every joint is fixed at AgiBot's walking stance, so Gazebo treats the robot as 1 rigid body;
+- collisions are AgiBot's simple shapes, with flat soles under the feet;
+- a new root frame, `base_footprint`, sits on the floor, 0.641 m under `base_link` (the pelvis).
+
+The robot does not move yet; walking commands come in X2.
+
+1. Download the URDF and generate the model. It prints 42 links, 41 fixed joints, the pelvis 0.641 m and the LiDAR 0.978 m above the floor:
+
+   ```bash
+   make model
+   ```
+
+2. Start the simulation. The Gazebo window shows the X2 standing at reception, (-2.0, -0.8):
+
+   ```bash
+   make sim
+   ```
+
+3. In a second terminal, open RViz. It shows the robot model and its frame names. The chain to the chest LiDAR is `base_footprint → base_link → pelvis → waist_yaw_link → waist_pitch_link → torso_link → lidar_chest_front`:
+
+   ```bash
+   make rviz
+   ```
+
+4. Print the robot's true pose in Gazebo. Run it twice, 60 s apart; the 2 outputs should match:
+
+   ```bash
+   make pose
+   ```
+
+5. Print the real-time factor. Expect about 1.00 without the window; first restart the simulation with `make sim GUI=0`:
+
+   ```bash
+   make rtf
+   ```
+
+Measured on 2026-12-02 with `GUI=0`: real-time factor 1.00 (mean of 2,449 samples); position and orientation unchanged to 6 decimals over 60 s; TF `base_footprint → lidar_chest_front` = (0.103, 0.000, 0.978) m.
+
+### X2 Motion through AgiBot's velocity message
+
+On the real X2, a program asks the robot to walk by publishing AgiBot's message `McLocomotionVelocity` on `/aima/mc/locomotion/velocity`, which AgiBot's motion controller (MC) reads. This slice uses that same message in simulation:
+
+- `velocity_adapter` turns the standard `/cmd_vel` (from teleop now, from Nav2 later) into `McLocomotionVelocity` at 50 Hz, with source `sdk_x2_nav`. It is the same node on the robot;
+- `mc_sim` stands in for the MC: it reads that topic and moves the model through Gazebo's velocity plugin. Like the MC, it ignores speeds below the start thresholds (0.2 m/s forward and sideways, 0.1 rad/s turning) and caps them at the MC's limits (forward 0.8 m/s, back 1.0 m/s, sideways and turning 1.0);
+- `src/aimdk_msgs` holds the 14 AgiBot message files these nodes need, copied unchanged from the AgiBot SDK v1.1.0, so the project builds without the SDK ([src/aimdk_msgs/README.md](src/aimdk_msgs/README.md)).
+
+The model does not walk: it slides on frictionless soles at the commanded speed. Leg motion is not simulated.
+
+1. Build the workspace, including AgiBot's messages (about 35 s the first time):
+
+   ```bash
+   make ws
+   ```
+
+2. Regenerate the robot model, which now includes the velocity plugin:
+
+   ```bash
+   make model
+   ```
+
+3. Start the simulation:
+
+   ```bash
+   make sim
+   ```
+
+4. In a second terminal, drive the robot. `i` forward, `,` back, `j`/`l` turn, Shift+`J`/`L` sideways, `k` stop. Hold the key down: teleop sends 1 message per key press, and the adapter stops the robot 0.5 s after the last one:
+
+   ```bash
+   make teleop
+   ```
+
+5. In a third terminal, watch the commands sent to the motion controller. Every message shows `source: sdk_x2_nav`, and no speed goes beyond the limits above:
+
+   ```bash
+   make mc-echo
+   ```
+
+Close teleop while the robot moves: it stops within 1 s.
+
 ## Exact versions
 
 Measured with `make versions` on 2026-11-08.
@@ -266,12 +352,16 @@ Run them from the repository folder. `make help` prints the same list.
 | `make arm64-setup` | Registers QEMU so Docker can run arm64 programs (privileged container) | Once after each reboot, before `make build-arm64` |
 | `make build-arm64` | Builds the robot image for arm64 (`x2nav:humble-robot-arm64`), emulated, and prints its platform and size | To prove the image builds for the X2's PC2 (X0), and after any change to the `robot` target |
 | `make up` | Starts the container and allows its windows on your screen | Before any other target, after a reboot or a `make down` |
-| `make sim` | Starts the robot in the House world, with the Gazebo window | To see the simulated world (task 2.1) |
+| `make model` | Downloads AgiBot's X2 URDF v1.3.0 (pinned commit, 112 MB) and generates the standing model `models/x2_ultra/x2_ultra_sim.urdf` | Once after cloning, and after any change to `models/make_x2_model.py` |
+| `make sim` | Starts the X2 standing in the House world, with the Gazebo window | To see the simulated world (X1) |
 | `make sim GUI=0` | Same, without the Gazebo window, about twice as fast | For long runs, when you don't need to see the world |
-| `make sim X=2.0 Y=-2.0` | Same, with the robot spawned at another point of the world (default: X=-2.0 Y=-0.5) | For the square test, which needs open floor |
-| `make teleop` | Drives the robot with the keyboard (`i` forward, `j`/`l` turn, `k` stop) | To move the robot by hand, for example while mapping |
-| `make rviz` | Opens RViz with the robot model, its frames, the LiDAR scan and odometry | To see what the robot senses |
-| `make ws` | Builds our ROS 2 package `src/x2_nav` with colcon | After cloning, and after adding a node or changing `setup.py` |
+| `make sim X=2.0 Y=-2.0` | Same, with the robot spawned at another point of the world (default: X=-2.0 Y=-0.8) | For the square test, which needs open floor |
+| `make pose` | Prints the X2's true position and orientation in Gazebo | Twice, 60 s apart, to check the robot does not drift (X1) |
+| `make rtf` | Prints the real-time factor, averaged over 10 s | To check the simulation keeps up with real time (X1) |
+| `make teleop` | Drives the X2 with the keyboard: `i` forward, `,` back, `j`/`l` turn, `J`/`L` (Shift) sideways, `k` stop. 0.3 m/s, 0.5 rad/s | To move the robot by hand (X2), for example while mapping |
+| `make mc-echo` | Shows the commands the adapter sends to AgiBot's motion controller | To check `source: sdk_x2_nav` and the speed limits (X2) |
+| `make rviz` | Opens RViz with the X2 model and its frames (fixed frame `base_footprint`) | To check the robot's frames (X1) |
+| `make ws` | Builds our ROS 2 packages, `src/x2_nav` and `src/aimdk_msgs`, with colcon | After cloning, and after adding a node, a message or changing `setup.py` |
 | `make square` | Runs `square_driver`: drives a 1 m square without feedback and logs the start and end odometry | To test the first node and see odometry drift. Start the simulation with `make sim X=2.0 Y=-2.0` first |
 | `make mapping GUI=0` | Starts the simulation, slam_toolbox and RViz, without the Gazebo window | To build the map (task 2.2), driving with `make auto-map` or `make teleop` |
 | `make auto-map` | Drives the mapping route automatically, with smooth turns and a LiDAR safety stop (about 9–10 min) | Right after a fresh `make mapping`, with the robot at its spawn |
