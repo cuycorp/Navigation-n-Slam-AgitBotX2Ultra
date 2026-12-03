@@ -5,7 +5,8 @@
     - physics step 4 ms instead of 1 ms (P-007 on main: 1 ms ran at 0.10-0.15x real time on this laptop);
     - Fortress plugin names (ignition-gazebo-*-system, ignition::gazebo::systems::*) instead of Harmonic's
       (gz-sim-*-system, gz::sim::systems::*);
-    - no Sensors or IMU system yet: the X2 has no simulated sensor until X3;
+    - the Sensors system with ogre2 (X3), which renders the chest LiDAR (gpu_lidar); no IMU system: the
+      LiDAR's IMU is not simulated;
     - no <ode> solver block and no <gui> camera: Fortress runs DART by default, which ignores the ODE
       settings, and the camera pose was Gazebo Classic's;
     - the house from models/turtlebot3_house in this repository (launch/sim.launch.py adds models/ to the path).
@@ -24,6 +25,10 @@
     <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
     <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
     <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <!-- X3: renders gpu_lidar sensors (the X2 chest LiDAR) on the GPU -->
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
 
     <include>
       <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>

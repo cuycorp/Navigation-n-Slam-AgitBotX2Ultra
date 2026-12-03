@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1840" height="1500" font-family="DejaVu Sans, Arial"><rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="34" font-size="22" font-weight="bold">Maps from each route option (red = true walls at LiDAR height, 1 m grid)</text>
+<text x="20" y="78" font-size="17" font-weight="bold" fill="#1b1b1a">A (run 1)</text>
+<image x="20" y="86" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_A_run1.png"/>
+<text x="620" y="78" font-size="17" font-weight="bold" fill="#1b1b1a">A (run 2)</text>
+<image x="620" y="86" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_A_run2.png"/>
+<text x="1220" y="78" font-size="17" font-weight="bold" fill="#1b1b1a">D</text>
+<image x="1220" y="86" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_D.png"/>
+<text x="20" y="558" font-size="17" font-weight="bold" fill="#c0392b">B (run 1) - broken</text>
+<image x="20" y="566" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_B_run1.png"/>
+<text x="620" y="558" font-size="17" font-weight="bold" fill="#c0392b">B (run 2) - broken</text>
+<image x="620" y="566" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_B_run2.png"/>
+<text x="1220" y="558" font-size="17" font-weight="bold" fill="#1b1b1a">D.1 (smooth + SE loop)</text>
+<image x="1220" y="566" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_D1.png"/>
+<text x="20" y="1038" font-size="17" font-weight="bold" fill="#c0392b">C (run 1) - broken</text>
+<image x="20" y="1046" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_C_run1.png"/>
+<text x="620" y="1038" font-size="17" font-weight="bold" fill="#c0392b">C (run 2) - broken</text>
+<image x="620" y="1046" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_C_run2.png"/>
+<text x="1220" y="1038" font-size="17" font-weight="bold" fill="#1b1b1a">D.2 (optimised)</text>
+<image x="1220" y="1046" width="580" height="430" preserveAspectRatio="xMinYMin meet" xlink:href="file:///home/francesca/Desktop/Botifull/Navigation-n-Slam-AgitBotX2Ultra/docs/part2-simulation/route_options/maps/overlay_D2.png"/>
+</svg>

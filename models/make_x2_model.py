@@ -18,6 +18,7 @@ What changes from AgiBot's model, and why:
      position on the floor has a frame of its own for odometry and Nav2 (odom -> base_footprint).
   4. Mesh paths: './meshes/X.STL' -> file:///ws/models/... so Gazebo and RViz find them in the container.
   5. A <gazebo> VelocityControl plugin (X2), so mc_sim.py can move the robot.
+  6. The chest LiDAR as a Gazebo gpu_lidar in the lidar_chest_front frame (X3).
 
 Usage (inside the container, from /ws):  python3 models/make_x2_model.py
 """
@@ -200,6 +201,26 @@ def main():
         g = ET.SubElement(full, 'gazebo', {'reference': foot})
         ET.SubElement(g, 'mu1').text = '0'
         ET.SubElement(g, 'mu2').text = '0'
+
+    # 8. X3: the chest LiDAR, a RoboSense E1R: 120° x 90° in its own frame (SDK 1.6.2), 10 Hz, 0.1-30 m.
+    #    Placed in AgiBot's lidar_chest_front frame, which is the sensor's native frame (SDK 5.4.1: "no axis
+    #    reordering") rolled -90° on the chest: the 120° sweep becomes vertical on the robot and the 90° one
+    #    horizontal, as in AgiBot's FOV diagram (SDK 1.6.1). Gazebo's cloud is in the same frame (P-X20).
+    #    192 x 144 rays (0.625° steps): about 27,600 points per scan, close to the SDK's ~10 MB/s at 10 Hz.
+    g = ET.SubElement(full, 'gazebo', {'reference': 'lidar_chest_front'})
+    s = ET.SubElement(g, 'sensor', {'name': 'lidar_chest_front', 'type': 'gpu_lidar'})
+    for tag, text in (('topic', 'lidar_chest_front'), ('ignition_frame_id', 'lidar_chest_front'),
+                      ('update_rate', '10'), ('always_on', '1'), ('visualize', '0')):
+        ET.SubElement(s, tag).text = text
+    scan = ET.SubElement(ET.SubElement(s, 'lidar'), 'scan')
+    for axis, samples, half in (('horizontal', 192, math.radians(60)), ('vertical', 144, math.radians(45))):
+        a = ET.SubElement(scan, axis)
+        for tag, text in (('samples', str(samples)), ('resolution', '1'),
+                          ('min_angle', f'{-half:.6f}'), ('max_angle', f'{half:.6f}')):
+            ET.SubElement(a, tag).text = text
+    rng = ET.SubElement(s.find('lidar'), 'range')
+    for tag, text in (('min', '0.1'), ('max', '30.0'), ('resolution', '0.005')):
+        ET.SubElement(rng, tag).text = text
 
     lidar_z = height + world_tf('lidar_chest_front')[2][3]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

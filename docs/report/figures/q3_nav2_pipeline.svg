@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="900" viewBox="0 0 1510 900" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b3b3b"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d0581f"/></marker>
+<style>
+.in{fill:#fff4ec;stroke:#d0581f;stroke-width:1.8}
+.nav{fill:#eef3fb;stroke:#2a78d6;stroke-width:1.8}
+.cm{fill:#e9f6f3;stroke:#1f8f7a;stroke-width:1.8}
+.sim{fill:#f2f2ef;stroke:#7d7d78;stroke-width:1.6}
+.t{font-size:15px;font-weight:bold;fill:#1b1b1a}
+.s{font-size:12.5px;fill:#3d3d3a}
+.l{font-size:12px;fill:#1b1b1a;font-family:DejaVu Sans Mono, monospace}
+.ln{stroke:#3b3b3b;stroke-width:1.6;fill:none;marker-end:url(#a)}
+.lo{stroke:#d0581f;stroke-width:1.8;fill:none;marker-end:url(#o)}
+.bi{stroke:#3b3b3b;stroke-width:1.6;fill:none;marker-end:url(#a);marker-start:url(#a)}
+</style></defs>
+<rect width="1510" height="900" fill="#ffffff"/>
+<text x="30" y="36" font-size="21" font-weight="bold" fill="#1b1b1a">Nav2 pipeline in this project: from the saved map to the wheels</text>
+<text x="30" y="58" class="s">Orange: comes from mapping (§2) or the user. Blue: Nav2 servers. Green: costmaps (Nav2 world model). Grey: the simulated robot. Arrows: topics, transforms (TF) or action calls.</text>
+<rect x="650" y="70" width="240" height="74" rx="9" class="in"/>
+<text x="662" y="92" class="t">Goal</text>
+<text x="662" y="112" class="s">go_to.py (make go) or</text>
+<text x="662" y="129" class="s">RViz "2D Goal Pose"</text>
+<rect x="30" y="200" width="200" height="110" rx="9" class="in"/>
+<text x="42" y="222" class="t">From mapping (§2)</text>
+<text x="42" y="242" class="s">maps/house.pgm + .yaml</text>
+<text x="42" y="259" class="s">5 cm occupancy grid,</text>
+<text x="42" y="276" class="s">origin = reception</text>
+<rect x="320" y="200" width="230" height="110" rx="9" class="nav"/>
+<text x="332" y="222" class="t">map_server</text>
+<text x="332" y="242" class="s">loads the map file and</text>
+<text x="332" y="259" class="s">publishes it on /map</text>
+<rect x="650" y="200" width="240" height="120" rx="9" class="nav"/>
+<text x="662" y="222" class="t">BT navigator</text>
+<text x="662" y="242" class="s">(Behaviour Tree navigator)</text>
+<text x="662" y="259" class="s">NavigateToPose action;</text>
+<text x="662" y="276" class="s">replans every 1 s, calls</text>
+<text x="662" y="293" class="s">recoveries on failure</text>
+<rect x="990" y="200" width="240" height="110" rx="9" class="nav"/>
+<text x="1002" y="222" class="t">Behaviour server</text>
+<text x="1002" y="242" class="s">recoveries when stuck:</text>
+<text x="1002" y="259" class="s">spin, back up, wait</text>
+<rect x="320" y="380" width="230" height="130" rx="9" class="nav"/>
+<text x="332" y="402" class="t">AMCL</text>
+<text x="332" y="422" class="s">(Adaptive Monte Carlo</text>
+<text x="332" y="439" class="s">Localization): particle</text>
+<text x="332" y="456" class="s">filter, matches each scan</text>
+<text x="332" y="473" class="s">to the map → TF map → odom</text>
+<rect x="650" y="390" width="240" height="110" rx="9" class="nav"/>
+<text x="662" y="412" class="t">Planner server: NavFn</text>
+<text x="662" y="432" class="s">(Navigation Function)</text>
+<text x="662" y="449" class="s">lowest-cost path to the</text>
+<text x="662" y="466" class="s">goal, on the global costmap</text>
+<rect x="990" y="390" width="240" height="110" rx="9" class="nav"/>
+<text x="1002" y="412" class="t">Controller server: RPP</text>
+<text x="1002" y="432" class="s">(Regulated Pure Pursuit)</text>
+<text x="1002" y="449" class="s">follows the path, slows near</text>
+<text x="1002" y="466" class="s">walls and at the goal, 10 Hz</text>
+<rect x="1320" y="390" width="170" height="110" rx="9" class="nav"/>
+<text x="1332" y="412" class="t">Velocity smoother</text>
+<text x="1332" y="432" class="s">caps speed (0.22 m/s)</text>
+<text x="1332" y="449" class="s">and acceleration</text>
+<rect x="30" y="560" width="200" height="130" rx="9" class="sim"/>
+<text x="42" y="582" class="t">Sensors (Gazebo)</text>
+<text x="42" y="602" class="s">/scan: LiDAR, 360°, 3.5 m</text>
+<text x="42" y="619" class="s">/odom + TF odom → base:</text>
+<text x="42" y="636" class="s">  wheel odometry</text>
+<text x="42" y="653" class="s">TF base → base_scan: URDF</text>
+<rect x="650" y="570" width="240" height="110" rx="9" class="cm"/>
+<text x="662" y="592" class="t">Global costmap</text>
+<text x="662" y="612" class="s">whole house: static layer</text>
+<text x="662" y="629" class="s">(/map) + obstacles (/scan)</text>
+<text x="662" y="646" class="s">+ inflation, radius 0.14 m</text>
+<rect x="990" y="570" width="240" height="110" rx="9" class="cm"/>
+<text x="1002" y="592" class="t">Local costmap</text>
+<text x="1002" y="612" class="s">3 × 3 m around the robot:</text>
+<text x="1002" y="629" class="s">obstacles from /scan</text>
+<text x="1002" y="646" class="s">+ inflation</text>
+<rect x="1320" y="570" width="170" height="110" rx="9" class="sim"/>
+<text x="1332" y="592" class="t">Wheels (Gazebo)</text>
+<text x="1332" y="612" class="s">DiffDrive turns</text>
+<text x="1332" y="629" class="s">/cmd_vel into motion</text>
+<rect x="320" y="812" width="1170" height="56" rx="9" fill="#ffffff" stroke="#2a78d6" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="332" y="834" class="t">Lifecycle manager</text>
+<text x="332" y="854" class="s">configures and activates map_server, AMCL, planner, controller, behaviour server, BT navigator and velocity smoother, in order; stops them all if one fails</text>
+<path d="M770.0,144 L770.0,198" class="bi"/>
+<text x="778.0" y="172" class="l" text-anchor="start">goal → / ← result</text>
+<path d="M230,255 L318,255" class="lo"/>
+<text x="275.0" y="247" class="l" text-anchor="middle">house.yaml</text>
+<path d="M435.0,310 L435.0,378" class="ln"/>
+<text x="443.0" y="350" class="l" text-anchor="start">/map</text>
+<path d="M550,290 L600,290 L600,600 L648,600" class="ln"/>
+<text x="604" y="470" class="l" text-anchor="start">/map</text>
+<path d="M770.0,320 L770.0,388" class="bi"/>
+<text x="778.0" y="358" class="l" text-anchor="start">ComputePathToPose</text>
+<path d="M890,255 L988,255" class="ln"/>
+<text x="940.0" y="247" class="l" text-anchor="middle">on failure</text>
+<path d="M890,445 L988,445" class="ln"/>
+<text x="940.0" y="428" class="l" text-anchor="middle">path</text>
+<text x="940.0" y="464" class="l" text-anchor="middle">(FollowPath)</text>
+<path d="M1230,445 L1318,445" class="ln"/>
+<text x="1275.0" y="437" class="l" text-anchor="middle">/cmd_vel_nav</text>
+<path d="M1230,255 L1405.0,255 L1405.0,388" class="ln"/>
+<text x="1281.0" y="247" class="l" text-anchor="middle">/cmd_vel_nav</text>
+<path d="M1405.0,500 L1405.0,568" class="ln"/>
+<text x="1397.0" y="524" class="l" text-anchor="end">/cmd_vel</text>
+<text x="1397.0" y="540" class="l" text-anchor="end">(TwistStamped)</text>
+<path d="M770.0,570 L770.0,502" class="ln"/>
+<text x="778.0" y="540" class="l" text-anchor="start">costs</text>
+<path d="M1110.0,570 L1110.0,502" class="ln"/>
+<text x="1118.0" y="540" class="l" text-anchor="start">costs, collision check</text>
+<path d="M130.0,560 L130.0,445 L318,445" class="ln"/>
+<text x="138.0" y="438" class="l" text-anchor="start">/scan, odom</text>
+<path d="M435.0,510 L435.0,655 L648,655" class="ln"/>
+<text x="443.0" y="592" class="l" text-anchor="start">TF map → odom</text>
+<text x="443.0" y="608" class="l" text-anchor="start">(robot on the map)</text>
+<path d="M230,670 L580,670 L580,740 L770.0,740 L770.0,682" class="ln"/>
+<path d="M770.0,740 L1110.0,740 L1110.0,682" class="ln"/>
+<text x="238" y="662" class="l" text-anchor="start">/scan</text>
+<path d="M1405.0,680 L1405.0,785 L130.0,785 L130.0,692" class="ln" stroke-dasharray="5 4"/>
+<text x="760.0" y="778" class="s" text-anchor="middle">the robot moves → new scans and odometry (feedback loop)</text>
+<polygon points="530.0,207.0 533.4,215.3 542.4,216.0 535.6,221.8 537.6,230.5 530.0,225.8 522.4,230.5 524.4,221.8 517.6,216.0 526.6,215.3" fill="#e0a800" stroke="#7a5c00" stroke-width="1"/>
+<polygon points="530.0,387.0 533.4,395.3 542.4,396.0 535.6,401.8 537.6,410.5 530.0,405.9 522.4,410.5 524.4,401.8 517.6,396.0 526.6,395.3" fill="#e0a800" stroke="#7a5c00" stroke-width="1"/>
+<polygon points="870,207 882.35,229.75 857.65,229.75" fill="#7b4bd1" stroke="#3f2380" stroke-width="1"/>
+<polygon points="870,397 882.35,419.75 857.65,419.75" fill="#7b4bd1" stroke="#3f2380" stroke-width="1"/>
+<polygon points="870,577 882.35,599.75 857.65,599.75" fill="#7b4bd1" stroke="#3f2380" stroke-width="1"/>
+<circle cx="1210" cy="220" r="11" fill="#c0392b" stroke="#6e1f17" stroke-width="1"/>
+<circle cx="1210" cy="410" r="11" fill="#c0392b" stroke="#6e1f17" stroke-width="1"/>
+<circle cx="1210" cy="590" r="11" fill="#c0392b" stroke="#6e1f17" stroke-width="1"/>
+<circle cx="1470" cy="478" r="11" fill="#c0392b" stroke="#6e1f17" stroke-width="1"/>
+<rect x="30" y="76" width="580" height="104" rx="9" fill="#ffffff" stroke="#c9c9c4" stroke-width="1.2"/>
+<text x="44" y="98" class="t">The three questions Nav2 answers</text>
+<polygon points="56.0,109.0 58.9,116.0 66.5,116.6 60.7,121.5 62.5,128.9 56.0,125.0 49.5,128.9 51.3,121.5 45.5,116.6 53.1,116.0" fill="#e0a800" stroke="#7a5c00" stroke-width="1"/>
+<text x="76" y="125" class="s"><tspan font-weight="bold">Where am I?</tspan>  localization: map_server, AMCL</text>
+<polygon points="56,134 66.45,153.25 45.55,153.25" fill="#7b4bd1" stroke="#3f2380" stroke-width="1"/>
+<text x="76" y="150" class="s"><tspan font-weight="bold">How do I get there?</tspan>  planning: BT navigator, planner, global costmap</text>
+<circle cx="56" cy="169" r="9" fill="#c0392b" stroke="#6e1f17" stroke-width="1"/>
+<text x="76" y="174" class="s"><tspan font-weight="bold">How do I move safely?</tspan>  controller, local costmap, recoveries, smoother</text>
+</svg>

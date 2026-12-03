@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="770" viewBox="0 0 1620 770" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22313f"/></marker></defs>
+<rect width="1620" height="770" fill="#fff"/>
+<path d="M250,275 L307,275" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M420.0,310 L420.0,397" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M530,295 L585,295 L585,580 L627,580" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M140.0,560 L140.0,435 L307,435" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M420.0,470 L420.0,612 L627,612" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M140,630 L140,680 L1110.0,680 L1110.0,633" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M745.0,680 L745.0,633" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M745.0,170 L745.0,237" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M745.0,310 L745.0,397" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M860,275 L987,275" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M860,435 L987,435" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M745.0,560 L745.0,473" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1110.0,560 L1110.0,473" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1230,435 L1347,435" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1230,275 L1465.0,275 L1465.0,397" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1465.0,470 L1465.0,557" fill="none" stroke="#22313f" stroke-width="3" marker-end="url(#a)"/>
+<path d="M1465.0,630 L1465.0,735 L85,735 L85,633" fill="none" stroke="#22313f" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a)"/>
+<rect x="630" y="100" width="230" height="70" rx="12" fill="#ffe7cc" stroke="#d4700a" stroke-width="3.5"/>
+<text x="745.0" y="131" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Goal</text>
+<text x="745.0" y="156" text-anchor="middle" font-size="18" fill="#222">make go / RViz</text>
+<rect x="30" y="240" width="220" height="70" rx="12" fill="#ffe7cc" stroke="#d4700a" stroke-width="3.5"/>
+<text x="140.0" y="271" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Saved map</text>
+<text x="140.0" y="296" text-anchor="middle" font-size="18" fill="#222">house.yaml (§2)</text>
+<rect x="310" y="240" width="220" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="420.0" y="283" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">map_server</text>
+<rect x="630" y="240" width="230" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="745.0" y="283" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">BT navigator</text>
+<rect x="990" y="240" width="240" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="1110.0" y="283" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Behaviour server</text>
+<rect x="310" y="400" width="220" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="420.0" y="443" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">AMCL</text>
+<rect x="630" y="400" width="230" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="745.0" y="431" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Planner</text>
+<text x="745.0" y="456" text-anchor="middle" font-size="18" fill="#222">NavFn</text>
+<rect x="990" y="400" width="240" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="1110.0" y="431" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Controller</text>
+<text x="1110.0" y="456" text-anchor="middle" font-size="18" fill="#222">RPP</text>
+<rect x="1350" y="400" width="230" height="70" rx="12" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="1465.0" y="431" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Velocity</text><text x="1465.0" y="456" text-anchor="middle" font-size="18" fill="#222">smoother</text>
+<rect x="30" y="560" width="220" height="70" rx="12" fill="#eceeef" stroke="#4a5560" stroke-width="3.5"/>
+<text x="140.0" y="591" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Sensors</text>
+<text x="140.0" y="616" text-anchor="middle" font-size="18" fill="#222">Gazebo</text>
+<rect x="630" y="560" width="230" height="70" rx="12" fill="#d9f2e6" stroke="#1f8f5a" stroke-width="3.5"/>
+<text x="745.0" y="603" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Global costmap</text>
+<rect x="990" y="560" width="240" height="70" rx="12" fill="#d9f2e6" stroke="#1f8f5a" stroke-width="3.5"/>
+<text x="1110.0" y="603" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Local costmap</text>
+<rect x="1350" y="560" width="230" height="70" rx="12" fill="#eceeef" stroke="#4a5560" stroke-width="3.5"/>
+<text x="1465.0" y="591" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">Wheels</text>
+<text x="1465.0" y="616" text-anchor="middle" font-size="18" fill="#222">Gazebo</text>
+<text x="430.0" y="361.0" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">/map</text>
+<text x="592" y="500" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">/map</text>
+<text x="150.0" y="470" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">/scan, odom</text>
+<text x="430.0" y="590" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">map → odom</text>
+<text x="152" y="672" font-size="18" font-weight="bold" fill="#22313f">/scan</text>
+<text x="757.0" y="211.0" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">goal / result</text>
+<text x="755.0" y="361.0" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">compute path</text>
+<text x="925.0" y="266" text-anchor="middle" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">on failure</text>
+<text x="925.0" y="426" text-anchor="middle" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">path</text>
+<text x="755.0" y="521.0" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">costs</text>
+<text x="1120.0" y="521.0" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">costs</text>
+<text x="1290.0" y="426" text-anchor="middle" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">/cmd_vel</text>
+<text x="1310.0" y="266" text-anchor="middle" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">/cmd_vel</text>
+<text x="1475.0" y="521.0" text-anchor="start" font-size="18" font-weight="bold" fill="#22313f" stroke="#fff" stroke-width="5" paint-order="stroke">/cmd_vel</text>
+<text x="810.0" y="727" text-anchor="middle" font-size="18" font-style="italic" fill="#22313f">the robot moves → new scans and odometry</text>
+<polygon points="528.0,226.0 532.2,236.2 543.2,237.1 534.8,244.2 537.4,254.9 528.0,249.2 518.6,254.9 521.2,244.2 512.8,237.1 523.8,236.2" fill="#e0a800" stroke="#7a5c00" stroke-width="1.4"/>
+<polygon points="528.0,386.0 532.2,396.2 543.2,397.1 534.8,404.2 537.4,414.9 528.0,409.2 518.6,414.9 521.2,404.2 512.8,397.1 523.8,396.2" fill="#e0a800" stroke="#7a5c00" stroke-width="1.4"/>
+<polygon points="858,86 873.2,114.0 842.8,114.0" fill="#7b4bd1" stroke="#3f2380" stroke-width="1.4"/>
+<polygon points="858,226 873.2,254.0 842.8,254.0" fill="#7b4bd1" stroke="#3f2380" stroke-width="1.4"/>
+<polygon points="858,386 873.2,414.0 842.8,414.0" fill="#7b4bd1" stroke="#3f2380" stroke-width="1.4"/>
+<polygon points="858,546 873.2,574.0 842.8,574.0" fill="#7b4bd1" stroke="#3f2380" stroke-width="1.4"/>
+<circle cx="1228" cy="402" r="13" fill="#c0392b" stroke="#6e1f17" stroke-width="1.4"/>
+<circle cx="1228" cy="562" r="13" fill="#c0392b" stroke="#6e1f17" stroke-width="1.4"/>
+<circle cx="1228" cy="242" r="13" fill="#c0392b" stroke="#6e1f17" stroke-width="1.4"/>
+<circle cx="1578" cy="402" r="13" fill="#c0392b" stroke="#6e1f17" stroke-width="1.4"/>
+<rect x="1050" y="14" width="540" height="196" rx="12" fill="#fff" stroke="#4a5560" stroke-width="2"/>
+<polygon points="1078.0,32.0 1082.2,42.2 1093.2,43.1 1084.8,50.2 1087.4,60.9 1078.0,55.2 1068.6,60.9 1071.2,50.2 1062.8,43.1 1073.8,42.2" fill="#e0a800" stroke="#7a5c00" stroke-width="1.4"/><text x="1104" y="55" font-size="20" font-weight="bold" fill="#111">Where am I?</text>
+<polygon points="1078,70 1093.2,98.0 1062.8,98.0" fill="#7b4bd1" stroke="#3f2380" stroke-width="1.4"/><text x="1104" y="93" font-size="20" font-weight="bold" fill="#111">How do I get there?</text>
+<circle cx="1078" cy="124" r="13" fill="#c0392b" stroke="#6e1f17" stroke-width="1.4"/><text x="1104" y="131" font-size="20" font-weight="bold" fill="#111">How do I move safely?</text>
+<rect x="1066" y="150" width="34" height="22" rx="5" fill="#ffe7cc" stroke="#d4700a" stroke-width="2.5"/><text x="1110" y="168" font-size="18" fill="#111">input: map, goal</text>
+<rect x="1328" y="150" width="34" height="22" rx="5" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="2.5"/><text x="1372" y="168" font-size="18" fill="#111">Nav2 server</text>
+<rect x="1066" y="180" width="34" height="22" rx="5" fill="#d9f2e6" stroke="#1f8f5a" stroke-width="2.5"/><text x="1110" y="198" font-size="18" fill="#111">costmap</text>
+<rect x="1328" y="180" width="34" height="22" rx="5" fill="#eceeef" stroke="#4a5560" stroke-width="2.5"/><text x="1372" y="198" font-size="18" fill="#111">simulated robot</text>
+</svg>

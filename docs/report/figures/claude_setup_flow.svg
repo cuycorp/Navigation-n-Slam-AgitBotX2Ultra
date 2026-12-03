@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1010" viewBox="0 0 1640 1010" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b3640"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5bd8"/></marker></defs>
+<rect width="1640" height="1010" fill="#fff"/>
+<text x="30" y="46" font-size="30" font-weight="bold" fill="#111">From a new task to a delivered result</text>
+<text x="30" y="80" font-size="20" fill="#444">Set up once (steps 0–7), then repeat the working loop for every ticket.</text>
+<rect x="30" y="110" width="370" height="150" rx="14" fill="#fde3e3" stroke="#c62828" stroke-width="3.5"/>
+<circle cx="60" cy="142" r="19" fill="#c62828"/><text x="60" y="150" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">0</text>
+<text x="90" y="150" font-size="23" font-weight="bold" fill="#111">Brief</text>
+<text x="48" y="186" font-size="19" fill="#222">Goal, budget, deliverables,</text>
+<text x="48" y="213" font-size="19" fill="#222">how it is judged → docs/</text>
+<rect x="430" y="110" width="370" height="150" rx="14" fill="#fde3e3" stroke="#c62828" stroke-width="3.5"/>
+<circle cx="460" cy="142" r="19" fill="#c62828"/><text x="460" y="150" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">1</text>
+<text x="490" y="150" font-size="23" font-weight="bold" fill="#111">CLAUDE.md</text>
+<text x="448" y="186" font-size="19" fill="#222">Goal, key files, environment,</text>
+<text x="448" y="213" font-size="19" fill="#222">"how we work". One page</text>
+<rect x="830" y="110" width="370" height="150" rx="14" fill="#fde3e3" stroke="#c62828" stroke-width="3.5"/>
+<circle cx="860" cy="142" r="19" fill="#c62828"/><text x="860" y="150" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">2</text>
+<text x="890" y="150" font-size="23" font-weight="bold" fill="#111">Rules</text>
+<text x="848" y="186" font-size="19" fill="#222">Must / never, with why.</text>
+<text x="848" y="213" font-size="19" fill="#222">.claude/rules/*.md</text>
+<rect x="1230" y="110" width="370" height="150" rx="14" fill="#fff0d6" stroke="#d97a00" stroke-width="3.5"/>
+<circle cx="1260" cy="142" r="19" fill="#d97a00"/><text x="1260" y="150" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">3</text>
+<text x="1290" y="150" font-size="23" font-weight="bold" fill="#111">Skills</text>
+<text x="1248" y="186" font-size="19" fill="#222">Repeated procedures,</text>
+<text x="1248" y="213" font-size="19" fill="#222">started with /name</text>
+<rect x="30" y="300" width="370" height="150" rx="14" fill="#ececec" stroke="#6b6b6b" stroke-width="3.5" stroke-dasharray="10 7"/>
+<circle cx="60" cy="332" r="19" fill="#6b6b6b"/><text x="60" y="340" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">7</text>
+<text x="90" y="340" font-size="23" font-weight="bold" fill="#111">.gitignore</text>
+<text x="48" y="376" font-size="19" fill="#222">Hide .claude/ and notes</text>
+<text x="48" y="403" font-size="19" fill="#222">if the repo is shared</text>
+<rect x="430" y="300" width="370" height="150" rx="14" fill="#fff0d6" stroke="#d97a00" stroke-width="3.5"/>
+<circle cx="460" cy="332" r="19" fill="#d97a00"/><text x="460" y="340" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">6</text>
+<text x="490" y="340" font-size="23" font-weight="bold" fill="#111">Memory</text>
+<text x="448" y="376" font-size="19" fill="#222">Say "remember this" when</text>
+<text x="448" y="403" font-size="19" fill="#222">you correct Claude</text>
+<rect x="830" y="300" width="370" height="150" rx="14" fill="#fff0d6" stroke="#d97a00" stroke-width="3.5"/>
+<circle cx="860" cy="332" r="19" fill="#d97a00"/><text x="860" y="340" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">5</text>
+<text x="890" y="340" font-size="23" font-weight="bold" fill="#111">Settings</text>
+<text x="848" y="376" font-size="19" fill="#222">Attribution, permissions,</text>
+<text x="848" y="403" font-size="19" fill="#222">plugins, output style</text>
+<rect x="1230" y="300" width="370" height="150" rx="14" fill="#ececec" stroke="#6b6b6b" stroke-width="3.5" stroke-dasharray="10 7"/>
+<circle cx="1260" cy="332" r="19" fill="#6b6b6b"/><text x="1260" y="340" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff">4</text>
+<text x="1290" y="340" font-size="23" font-weight="bold" fill="#111">Reviewer agents</text>
+<text x="1248" y="376" font-size="19" fill="#222">Read-only checks,</text>
+<text x="1248" y="403" font-size="19" fill="#222">e.g. report-reviewer</text>
+<path d="M400,185.0 L426,185.0" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M800,185.0 L826,185.0" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M1200,185.0 L1226,185.0" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M1415.0,260 L1415.0,296" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M1230,375.0 L1204,375.0" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M830,375.0 L804,375.0" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M430,375.0 L404,375.0" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="15" y="500" width="1610" height="310" rx="18" fill="#f5f8ff" stroke="#1f5bd8" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="35" y="538" font-size="24" font-weight="bold" fill="#1f5bd8">Working loop: repeat for every ticket</text>
+<rect x="30" y="560" width="270" height="120" rx="14" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="48" y="600" font-size="23" font-weight="bold" fill="#111">Plan</text>
+<text x="48" y="636" font-size="19" fill="#222">tickets: Goal, Do,</text>
+<text x="48" y="663" font-size="19" fill="#222">Done when, Leave out</text>
+<rect x="345" y="560" width="270" height="120" rx="14" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="363" y="600" font-size="23" font-weight="bold" fill="#111">Build</text>
+<text x="363" y="636" font-size="19" fill="#222">one ticket, the</text>
+<text x="363" y="663" font-size="19" fill="#222">minimum for Done when</text>
+<rect x="660" y="560" width="270" height="120" rx="14" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="678" y="600" font-size="23" font-weight="bold" fill="#111">Test</text>
+<text x="678" y="636" font-size="19" fill="#222">you run the manual</text>
+<text x="678" y="663" font-size="19" fill="#222">test; Claude waits</text>
+<rect x="975" y="560" width="270" height="120" rx="14" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="993" y="600" font-size="23" font-weight="bold" fill="#111">Record</text>
+<text x="993" y="636" font-size="19" fill="#222">problems, sources,</text>
+<text x="993" y="663" font-size="19" fill="#222">time spent</text>
+<rect x="1290" y="560" width="270" height="120" rx="14" fill="#dbe8ff" stroke="#1f5bd8" stroke-width="3.5"/>
+<text x="1308" y="600" font-size="23" font-weight="bold" fill="#111">Close</text>
+<text x="1308" y="636" font-size="19" fill="#222">tick, docs, commit</text>
+<text x="1308" y="663" font-size="19" fill="#222">(you run it)</text>
+<path d="M300,620.0 L341,620.0" fill="none" stroke="#1f5bd8" stroke-width="3.5" marker-end="url(#b)"/>
+<path d="M615,620.0 L656,620.0" fill="none" stroke="#1f5bd8" stroke-width="3.5" marker-end="url(#b)"/>
+<path d="M930,620.0 L971,620.0" fill="none" stroke="#1f5bd8" stroke-width="3.5" marker-end="url(#b)"/>
+<path d="M1245,620.0 L1286,620.0" fill="none" stroke="#1f5bd8" stroke-width="3.5" marker-end="url(#b)"/>
+<path d="M1425.0,680 L1425.0,730 L165.0,730 L165.0,684" fill="none" stroke="#1f5bd8" stroke-width="3.5" marker-end="url(#b)"/>
+<text x="820.0" y="722" text-anchor="middle" font-size="19" font-style="italic" fill="#1f5bd8">next ticket</text>
+<path d="M215.0,450 L215.0,496" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M1110.0,560 C1110.0,450 615.0,520 615.0,454" fill="none" stroke="#2b3640" stroke-width="3.5" stroke-dasharray="9 7" marker-end="url(#a)"/>
+<text x="1200" y="482" text-anchor="middle" font-size="19" font-style="italic" fill="#2b3640" stroke="#fff" stroke-width="6" paint-order="stroke">a repeated correction → new rule or memory</text>
+<rect x="660" y="870" width="320" height="100" rx="14" fill="#d9f2e6" stroke="#1f8f5a" stroke-width="3.5"/>
+<text x="678" y="910" font-size="23" font-weight="bold" fill="#111">Review and deliver</text>
+<text x="678" y="946" font-size="19" fill="#222">agents check, then hand in</text>
+<path d="M795.0,730 L795.0,866" fill="none" stroke="#2b3640" stroke-width="3.5" marker-end="url(#a)"/>
+<rect x="1040" y="875" width="580" height="112" rx="12" fill="#fff" stroke="#6b6b6b" stroke-width="2"/>
+<rect x="1058" y="893" width="44" height="22" rx="5" fill="#fde3e3" stroke="#c62828" stroke-width="3"/><text x="1116" y="911" font-size="19" fill="#111">Essential: do it for every task</text>
+<rect x="1058" y="924" width="44" height="22" rx="5" fill="#fff0d6" stroke="#d97a00" stroke-width="3"/><text x="1116" y="942" font-size="19" fill="#111">Recommended: worth it after day one</text>
+<rect x="1058" y="955" width="44" height="22" rx="5" fill="#ececec" stroke="#6b6b6b" stroke-width="3" stroke-dasharray="7 5"/><text x="1116" y="973" font-size="19" fill="#111">Optional: only when it applies</text>
+</svg>

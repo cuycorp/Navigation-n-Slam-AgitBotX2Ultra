@@ -1,0 +1,43 @@
+[INFO] [1794413966.919839090] [auto_map]: Waypoint 1/40 reached: odom x=1.41 y=-0.56
+[INFO] [1794413978.388484661] [auto_map]: Waypoint 2/40 reached: odom x=3.20 y=-0.60
+[INFO] [1794413989.150692209] [auto_map]: Waypoint 3/40 reached: odom x=3.25 y=0.80
+[INFO] [1794414003.481640047] [auto_map]: Waypoint 4/40 reached: odom x=1.10 y=0.94
+[INFO] [1794414021.204025680] [auto_map]: Waypoint 5/40 reached: odom x=-2.20 y=1.00
+[INFO] [1794414039.376742347] [auto_map]: Waypoint 6/40 reached: odom x=-2.30 y=3.70
+[INFO] [1794414052.920596168] [auto_map]: Waypoint 7/40 reached: odom x=-4.20 y=3.80
+[INFO] [1794414060.863635585] [auto_map]: Waypoint 8/40 reached: odom x=-4.29 y=4.65
+[INFO] [1794414078.829686701] [auto_map]: Waypoint 9/40 reached: odom x=-4.30 y=2.20
+[INFO] [1794414089.834088720] [auto_map]: Waypoint 10/40 reached: odom x=-4.30 y=0.20
+[INFO] [1794414106.105341421] [auto_map]: Waypoint 11/40 reached: odom x=-4.30 y=-2.70
+[INFO] [1794414141.528672368] [auto_map]: Waypoint 12/40 reached: odom x=-4.30 y=2.00
+[INFO] [1794414151.999273834] [auto_map]: Waypoint 13/40 reached: odom x=-4.30 y=3.70
+[INFO] [1794414168.096794884] [auto_map]: Waypoint 14/40 reached: odom x=-2.40 y=3.80
+[INFO] [1794414176.982718688] [auto_map]: Waypoint 15/40 reached: odom x=-2.03 y=4.71
+[INFO] [1794414195.766170099] [auto_map]: Waypoint 16/40 reached: odom x=0.90 y=4.80
+[INFO] [1794414218.536485468] [auto_map]: Waypoint 17/40 reached: odom x=1.00 y=1.05
+[INFO] [1794414244.281844013] [auto_map]: Waypoint 18/40 reached: odom x=5.40 y=0.95
+[INFO] [1794414267.340298610] [auto_map]: Waypoint 19/40 reached: odom x=5.50 y=4.80
+[INFO] [1794414282.287957952] [auto_map]: Waypoint 20/40 reached: odom x=3.30 y=5.09
+[INFO] [1794414294.844378279] [auto_map]: Waypoint 21/40 reached: odom x=3.20 y=3.40
+[INFO] [1794414303.772626099] [auto_map]: Waypoint 22/40 reached: odom x=2.64 y=2.19
+[INFO] [1794414315.112561140] [auto_map]: Waypoint 23/40 reached: odom x=3.16 y=3.21
+[INFO] [1794414326.304515628] [auto_map]: Waypoint 24/40 reached: odom x=3.20 y=5.00
+[INFO] [1794414341.380679081] [auto_map]: Waypoint 25/40 reached: odom x=5.40 y=4.90
+[INFO] [1794414357.955267562] [auto_map]: Waypoint 26/40 reached: odom x=8.50 y=4.71
+[INFO] [1794414374.594590971] [auto_map]: Waypoint 27/40 reached: odom x=8.60 y=2.10
+[INFO] [1794414382.532240751] [auto_map]: Waypoint 28/40 reached: odom x=8.23 y=0.99
+[INFO] [1794414390.680854108] [auto_map]: Waypoint 29/40 reached: odom x=8.20 y=-0.20
+[INFO] [1794414398.041664724] [auto_map]: Waypoint 30/40 reached: odom x=7.48 y=-0.65
+[INFO] [1794414417.942443005] [auto_map]: Waypoint 31/40 reached: odom x=7.40 y=-4.00
+[INFO] [1794414426.526405181] [auto_map]: Waypoint 32/40 reached: odom x=8.40 y=-4.09
+[INFO] [1794414436.600755943] [auto_map]: Waypoint 33/40 reached: odom x=7.50 y=-4.10
+[INFO] [1794414456.965644405] [auto_map]: Waypoint 34/40 reached: odom x=7.40 y=-0.80
+[INFO] [1794414464.102858971] [auto_map]: Waypoint 35/40 reached: odom x=8.12 y=-0.35
+[INFO] [1794414472.757458676] [auto_map]: Waypoint 36/40 reached: odom x=8.19 y=0.80
+[INFO] [1794414501.118685480] [auto_map]: Waypoint 37/40 reached: odom x=3.35 y=0.90
+[INFO] [1794414511.836553506] [auto_map]: Waypoint 38/40 reached: odom x=3.30 y=-0.50
+[INFO] [1794414524.002785838] [auto_map]: Waypoint 39/40 reached: odom x=1.60 y=-0.60
+[INFO] [1794414534.291754830] [auto_map]: Waypoint 40/40 reached: odom x=0.09 y=-0.03
+[INFO] [1794414534.292390969] [auto_map]: Route finished. Save the map with: make save-map
+auto_map exit 0 after 579 s
+loop closures: 0

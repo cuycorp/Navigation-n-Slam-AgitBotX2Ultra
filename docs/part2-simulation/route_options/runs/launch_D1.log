@@ -1,0 +1,498 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-11-17-39-52-049288-francesca-5090
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-11-11-17-39-52-086564-francesca-5091
+[INFO] [launch]: Default logging verbosity is set to INFO
+urdf_file_name : turtlebot3_burger.urdf
+urdf_file_name : turtlebot3_burger.urdf
+[INFO] [gazebo-1]: process started with pid [5132]
+[INFO] [robot_state_publisher-2]: process started with pid [5133]
+[INFO] [create-3]: process started with pid [5134]
+[INFO] [parameter_bridge-4]: process started with pid [5136]
+[INFO] [async_slam_toolbox_node-1]: process started with pid [5140]
+[robot_state_publisher-2] [INFO] [1794418792.484760245] [robot_state_publisher]: Robot initialized
+[create-3] [INFO] [1794418792.485150811] [ros_gz_sim]: Requesting list of world names.
+[async_slam_toolbox_node-1] [INFO] [1794418792.530646340] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1794418792.673967591] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1794418792.681632152] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1794418792.682631823] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1794418792.719381861] [slam_toolbox]: Activating
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/world[@name="default"]/gui/camera[@name="user_camera"]/pose[@frame=""]:/ws/worlds/house.world:L16]: XML Attribute[frame] in element[pose] not defined in SDF.
+[gazebo-1] [1;33m[Wrn] [Conversions.cc:735] [0m[1;33m<gui><camera> can't be converted yet[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [Conversions.cc:735] [0m[1;33m<gui><camera> can't be converted yet[0m[1;33m[0m
+[parameter_bridge-4] [INFO] [1794418793.510897171] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794418793.512603825] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794418793.516914400] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794418793.519548756] [ros_gz_bridge]: Creating GZ->ROS Bridge: [tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794418793.522524474] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/TwistStamped) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794418793.524408285] [ros_gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794418793.525959669] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[create-3] [INFO] [1794418793.603205423] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 5134]
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_burger"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/opt/ros/jazzy/share/turtlebot3_gazebo/models/turtlebot3_burger/model.sdf:L141]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;31m[Err] [SystemPaths.cc:526] [0m[1;31mCould not resolve file [[0m[1;31mWood_Floor_Dark.jpg[0m[1;31m][0m[1;31m[0m
+[gazebo-1] [1;31m[Err] [SystemPaths.cc:526] [0m[1;31mCould not resolve file [[0m[1;31mMaple.jpg[0m[1;31m][0m[1;31m[0m
+[async_slam_toolbox_node-1] Info: clipped range threshold to be within minimum and maximum range!
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar]
+[parameter_bridge-4] [INFO] [1794418802.284030943] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[async_slam_toolbox_node-1] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-1] W20261111 17:43:27.009507  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          441                      438
+[async_slam_toolbox_node-1] Parameters                                441                      438
+[async_slam_toolbox_node-1] Residual blocks                           184                      184
+[async_slam_toolbox_node-1] Residuals                                 552                      552
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      438
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          3.548590e+00
+[async_slam_toolbox_node-1] Final                            6.639829e-01
+[async_slam_toolbox_node-1] Change                           2.884607e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        2
+[async_slam_toolbox_node-1] Successful steps                            2
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000800
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000061 (2)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000370 (2)
+[async_slam_toolbox_node-1]   Linear solver                      0.000621 (2)
+[async_slam_toolbox_node-1] Minimizer                            0.001225
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000014
+[async_slam_toolbox_node-1] Total                                0.002039
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Parameter tolerance reached. Relative step_norm: 7.106697e-04 <= 1.000000e-03.)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] W20261111 17:43:28.035193  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261111 17:43:29.032928  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261111 17:43:30.043450  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          444                      441
+[async_slam_toolbox_node-1] Parameters                                444                      441
+[async_slam_toolbox_node-1] Residual blocks                           185                      185
+[async_slam_toolbox_node-1] Residuals                                 555                      555
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      441
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          6.639829e-01
+[async_slam_toolbox_node-1] Final                            6.639829e-01
+[async_slam_toolbox_node-1] Change                           0.000000e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        1
+[async_slam_toolbox_node-1] Successful steps                            1
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000310
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000030 (1)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000258 (1)
+[async_slam_toolbox_node-1]   Linear solver                      0.000288 (1)
+[async_slam_toolbox_node-1] Minimizer                            0.000740
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000016
+[async_slam_toolbox_node-1] Total                                0.001066
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Function tolerance reached. |cost_change|/cost: 7.027199e-04 <= 1.000000e-03)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          447                      444
+[async_slam_toolbox_node-1] Parameters                                447                      444
+[async_slam_toolbox_node-1] Residual blocks                           186                      186
+[async_slam_toolbox_node-1] Residuals                                 558                      558
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      444
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          6.639829e-01
+[async_slam_toolbox_node-1] Final                            6.639829e-01
+[async_slam_toolbox_node-1] Change                           0.000000e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        1
+[async_slam_toolbox_node-1] Successful steps                            1
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000320
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000032 (1)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000508 (1)
+[async_slam_toolbox_node-1]   Linear solver                      0.000300 (1)
+[async_slam_toolbox_node-1] Minimizer                            0.000927
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000015
+[async_slam_toolbox_node-1] Total                                0.001262
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Function tolerance reached. |cost_change|/cost: 7.024049e-04 <= 1.000000e-03)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          450                      447
+[async_slam_toolbox_node-1] Parameters                                450                      447
+[async_slam_toolbox_node-1] Residual blocks                           187                      187
+[async_slam_toolbox_node-1] Residuals                                 561                      561
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] W20261111 17:43:31.053203  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      447
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          6.639829e-01
+[async_slam_toolbox_node-1] Final                            6.639829e-01
+[async_slam_toolbox_node-1] Change                           0.000000e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        1
+[async_slam_toolbox_node-1] Successful steps                            1
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000749
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000043 (1)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000171 (1)
+[async_slam_toolbox_node-1]   Linear solver                      0.000273 (1)
+[async_slam_toolbox_node-1] Minimizer                            0.000641
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000031
+[async_slam_toolbox_node-1] Total                                0.001421
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Function tolerance reached. |cost_change|/cost: 7.021217e-04 <= 1.000000e-03)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          453                      450
+[async_slam_toolbox_node-1] Parameters                                453                      450
+[async_slam_toolbox_node-1] Residual blocks                           189                      189
+[async_slam_toolbox_node-1] Residuals                                 567                      567
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      450
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          8.288017e-01
+[async_slam_toolbox_node-1] Final                            6.689976e-01
+[async_slam_toolbox_node-1] Change                           1.598042e-01
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        2
+[async_slam_toolbox_node-1] Successful steps                            2
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000363
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000145 (2)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000451 (2)
+[async_slam_toolbox_node-1]   Linear solver                      0.000914 (2)
+[async_slam_toolbox_node-1] Minimizer                            0.002467
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000023
+[async_slam_toolbox_node-1] Total                                0.002853
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Parameter tolerance reached. Relative step_norm: 5.609072e-04 <= 1.000000e-03.)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] W20261111 17:45:56.321750  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261111 17:45:57.378355  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          771                      768
+[async_slam_toolbox_node-1] Parameters                                771                      768
+[async_slam_toolbox_node-1] Residual blocks                           329                      329
+[async_slam_toolbox_node-1] Residuals                                 987                      987
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      768
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          3.024252e+00
+[async_slam_toolbox_node-1] Final                            1.149159e+00
+[async_slam_toolbox_node-1] Change                           1.875093e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        2
+[async_slam_toolbox_node-1] Successful steps                            2
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000491
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000148 (2)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000574 (2)
+[async_slam_toolbox_node-1]   Linear solver                      0.001155 (2)
+[async_slam_toolbox_node-1] Minimizer                            0.002076
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000034
+[async_slam_toolbox_node-1] Total                                0.002601
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Parameter tolerance reached. Relative step_norm: 8.122836e-04 <= 1.000000e-03.)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          774                      771
+[async_slam_toolbox_node-1] Parameters                                774                      771
+[async_slam_toolbox_node-1] Residual blocks                           330                      330
+[async_slam_toolbox_node-1] Residuals                                 990                      990
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      771
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          1.149159e+00
+[async_slam_toolbox_node-1] Final                            1.149159e+00
+[async_slam_toolbox_node-1] Change                           0.000000e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        1
+[async_slam_toolbox_node-1] Successful steps                            1
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000526
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000084 (1)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000311 (1)
+[async_slam_toolbox_node-1]   Linear solver                      0.000795 (1)
+[async_slam_toolbox_node-1] Minimizer                            0.001322
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000039
+[async_slam_toolbox_node-1] Total                                0.001887
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Function tolerance reached. |cost_change|/cost: 4.769093e-04 <= 1.000000e-03)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] W20261111 17:45:58.490919  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261111 17:45:59.530230  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261111 17:46:00.534894  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          777                      774
+[async_slam_toolbox_node-1] Parameters                                777                      774
+[async_slam_toolbox_node-1] Residual blocks                           331                      331
+[async_slam_toolbox_node-1] Residuals                                 993                      993
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      774
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          1.149159e+00
+[async_slam_toolbox_node-1] Final                            1.149159e+00
+[async_slam_toolbox_node-1] Change                           0.000000e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        1
+[async_slam_toolbox_node-1] Successful steps                            1
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000477
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000088 (1)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000477 (1)
+[async_slam_toolbox_node-1]   Linear solver                      0.000554 (1)
+[async_slam_toolbox_node-1] Minimizer                            0.001462
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000062
+[async_slam_toolbox_node-1] Total                                0.002002
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Function tolerance reached. |cost_change|/cost: 4.760059e-04 <= 1.000000e-03)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          780                      777
+[async_slam_toolbox_node-1] Parameters                                780                      777
+[async_slam_toolbox_node-1] Residual blocks                           332                      332
+[async_slam_toolbox_node-1] Residuals                                 996                      996
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      777
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          1.149159e+00
+[async_slam_toolbox_node-1] Final                            1.149159e+00
+[async_slam_toolbox_node-1] Change                           0.000000e+00
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        1
+[async_slam_toolbox_node-1] Successful steps                            1
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000469
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000057 (1)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000350 (1)
+[async_slam_toolbox_node-1]   Linear solver                      0.000561 (1)
+[async_slam_toolbox_node-1] Minimizer                            0.001127
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000028
+[async_slam_toolbox_node-1] Total                                0.001624
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Function tolerance reached. |cost_change|/cost: 4.751103e-04 <= 1.000000e-03)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          783                      780
+[async_slam_toolbox_node-1] Parameters                                783                      780
+[async_slam_toolbox_node-1] Residual blocks                           334                      334
+[async_slam_toolbox_node-1] Residuals                                1002                     1002
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      780
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          1.545887e+00
+[async_slam_toolbox_node-1] Final                            1.161077e+00
+[async_slam_toolbox_node-1] Change                           3.848099e-01
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        3
+[async_slam_toolbox_node-1] Successful steps                            3
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000422
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000152 (3)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000650 (3)
+[async_slam_toolbox_node-1]   Linear solver                      0.001392 (3)
+[async_slam_toolbox_node-1] Minimizer                            0.002452
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000050
+[async_slam_toolbox_node-1] Total                                0.002924
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Parameter tolerance reached. Relative step_norm: 5.213586e-04 <= 1.000000e-03.)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] W20261111 17:47:29.474964  5140 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 8.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Solver Summary (v 2.2.0-eigen-(3.4.0)-lapack-suitesparse-(7.6.1)-eigensparse)
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                      Original                  Reduced
+[async_slam_toolbox_node-1] Parameter blocks                          975                      972
+[async_slam_toolbox_node-1] Parameters                                975                      972
+[async_slam_toolbox_node-1] Residual blocks                           413                      413
+[async_slam_toolbox_node-1] Residuals                                1239                     1239
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer                        TRUST_REGION
+[async_slam_toolbox_node-1] Trust region strategy     LEVENBERG_MARQUARDT
+[async_slam_toolbox_node-1] Sparse linear algebra library    SUITE_SPARSE 
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]                                         Given                     Used
+[async_slam_toolbox_node-1] Linear solver          SPARSE_NORMAL_CHOLESKY   SPARSE_NORMAL_CHOLESKY
+[async_slam_toolbox_node-1] Threads                                    50                        8
+[async_slam_toolbox_node-1] Linear solver ordering              AUTOMATIC                      972
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Cost:
+[async_slam_toolbox_node-1] Initial                          2.336518e+00
+[async_slam_toolbox_node-1] Final                            1.374213e+00
+[async_slam_toolbox_node-1] Change                           9.623055e-01
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Minimizer iterations                        2
+[async_slam_toolbox_node-1] Successful steps                            2
+[async_slam_toolbox_node-1] Unsuccessful steps                          0
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Time (in seconds):
+[async_slam_toolbox_node-1] Preprocessor                         0.000450
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1]   Residual only evaluation           0.000123 (2)
+[async_slam_toolbox_node-1]   Jacobian & residual evaluation     0.000564 (2)
+[async_slam_toolbox_node-1]   Linear solver                      0.001212 (2)
+[async_slam_toolbox_node-1] Minimizer                            0.002202
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Postprocessor                        0.000064
+[async_slam_toolbox_node-1] Total                                0.002716
+[async_slam_toolbox_node-1] 
+[async_slam_toolbox_node-1] Termination:                      CONVERGENCE (Parameter tolerance reached. Relative step_norm: 6.853838e-04 <= 1.000000e-03.)
+[async_slam_toolbox_node-1] 
+[parameter_bridge-4] [INFO] [1794419333.813781341] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-1] [INFO] [1794419333.813835824] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1794419333.813788773] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[async_slam_toolbox_node-1] Unregistering sensor: Custom Described Lidar
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 5136]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 5133]
+[INFO] [async_slam_toolbox_node-1]: process has finished cleanly [pid 5140]
+[INFO] [gazebo-1]: process has finished cleanly [pid 5132]
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system

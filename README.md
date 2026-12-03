@@ -18,6 +18,7 @@ For this task, a TurtleBot3 Burger was selected to map and navigate the TurtleBo
   - [X0 Image: robot and sim targets](#x0-image-robot-and-sim-targets)
   - [X1 The X2 Ultra standing in the House world](#x1-the-x2-ultra-standing-in-the-house-world)
   - [X2 Motion through AgiBot's velocity message](#x2-motion-through-agibots-velocity-message)
+  - [X3 Chest LiDAR](#x3-chest-lidar)
 - [Exact versions](#exact-versions)
 - [Repository layout](#repository-layout)
 - [Available commands](#available-commands)
@@ -322,6 +323,52 @@ The model does not walk: it slides on frictionless soles at the commanded speed.
 
 Close teleop while the robot moves: it stops within 1 s.
 
+### X3 Chest LiDAR
+
+The X2's chest LiDAR is a RoboSense E1R. It sees 120° × 90°, but it is mounted on its side, so on the robot it covers **90° horizontally and 120° vertically** (AgiBot SDK, sensor FOV diagram). The simulation reproduces it:
+
+- a Gazebo GPU LiDAR in AgiBot's `lidar_chest_front` frame, 0.978 m above the floor: 192 × 144 rays, 10 Hz, 0.1–30 m;
+- its cloud is published where the real robot publishes it: topic `/aima/hal/sensor/lidar_chest_front/lidar_pointcloud`, frame `lidar_chest_front`, QoS RELIABLE + TRANSIENT_LOCAL;
+- `pointcloud_to_laserscan` flattens the cloud into a 2D `/scan` (±45°, obstacles between 0.05 m and 1.80 m high) for mapping and navigation. It runs on the robot too.
+
+1. Regenerate the robot model, which now includes the LiDAR:
+
+   ```bash
+   make model
+   ```
+
+2. Start the simulation:
+
+   ```bash
+   make sim
+   ```
+
+3. In a second terminal, open RViz. The cloud, coloured by height, covers the walls in front of the robot, and the red `/scan` points lie on the walls at chest height:
+
+   ```bash
+   make rviz
+   ```
+
+4. In a third terminal, put a box 1.5 m ahead and 0.4 m to the left of the robot. In RViz it appears in front of the robot, slightly to its left, in the cloud and in `/scan`:
+
+   ```bash
+   make box
+   ```
+
+5. Check that the cloud has the robot's QoS. Expect `RELIABLE` and `TRANSIENT_LOCAL`:
+
+   ```bash
+   make lidar-info
+   ```
+
+6. Remove the box:
+
+   ```bash
+   make box-clear
+   ```
+
+Measured on 2026-12-03 with `GUI=0`: real-time factor 1.00 (`make rtf`); 192 × 144 points per scan, 884,736 bytes (8.8 MB/s at 10 Hz; the SDK gives about 10 MB/s for the real LiDAR); box seen between +8.7° and +21.2° at 1.37–1.45 m, as the geometry predicts.
+
 ## Exact versions
 
 Measured with `make versions` on 2026-11-08.
@@ -360,7 +407,10 @@ Run them from the repository folder. `make help` prints the same list.
 | `make rtf` | Prints the real-time factor, averaged over 10 s | To check the simulation keeps up with real time (X1) |
 | `make teleop` | Drives the X2 with the keyboard: `i` forward, `,` back, `j`/`l` turn, `J`/`L` (Shift) sideways, `k` stop. 0.3 m/s, 0.5 rad/s | To move the robot by hand (X2), for example while mapping |
 | `make mc-echo` | Shows the commands the adapter sends to AgiBot's motion controller | To check `source: sdk_x2_nav` and the speed limits (X2) |
-| `make rviz` | Opens RViz with the X2 model and its frames (fixed frame `base_footprint`) | To check the robot's frames (X1) |
+| `make rviz` | Opens RViz with the X2 model, its frames, the LiDAR cloud (coloured by height) and `/scan` (red) | To check the robot's frames (X1) and what the LiDAR sees (X3) |
+| `make lidar-info` | Shows who publishes the LiDAR cloud and with which QoS | To compare with the robot's QoS, RELIABLE + TRANSIENT_LOCAL (X3) |
+| `make box` | Puts a 0.3 m box 1.5 m ahead and 0.4 m to the left of the spawn point (`BX=`, `BY=` to move it) | To check the LiDAR's orientation (X3) |
+| `make box-clear` | Removes the test box | After `make box` |
 | `make ws` | Builds our ROS 2 packages, `src/x2_nav` and `src/aimdk_msgs`, with colcon | After cloning, and after adding a node, a message or changing `setup.py` |
 | `make square` | Runs `square_driver`: drives a 1 m square without feedback and logs the start and end odometry | To test the first node and see odometry drift. Start the simulation with `make sim X=2.0 Y=-2.0` first |
 | `make mapping GUI=0` | Starts the simulation, slam_toolbox and RViz, without the Gazebo window | To build the map (task 2.2), driving with `make auto-map` or `make teleop` |

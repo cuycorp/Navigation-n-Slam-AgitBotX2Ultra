@@ -9,10 +9,10 @@ Starts:
   5. the /clock bridge, so ROS nodes with use_sim_time follow Gazebo's clock;
   6. X2: mc_sim, standing in for AgiBot's motion controller, and the bridge of its output to Gazebo's
      VelocityControl (/model/x2_ultra/cmd_vel);
-  7. X2: x2_interface.launch.py, our side of the AgiBot interface (velocity_adapter), as on the robot.
+  7. X2: x2_interface.launch.py, our side of the AgiBot interface (velocity_adapter, X3: /scan), as on the robot;
+  8. X3: the chest LiDAR bridge: Gazebo's cloud -> the robot's own topic, QoS and frame.
 
 Usage (inside the container):  ros2 launch /ws/launch/sim.launch.py [gui:=false] [x_pose:=-2.0] [y_pose:=-0.8]
-Later slices add the chest LiDAR (X3) on top of this file.
 """
 import os
 
@@ -27,6 +27,7 @@ from launch_ros.actions import Node
 REPO = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 WORLD = os.path.join(REPO, 'worlds', 'house.world')
 MODEL = os.path.join(REPO, 'models', 'x2_ultra', 'x2_ultra_sim.urdf')
+LIDAR_TOPIC = '/aima/hal/sensor/lidar_chest_front/lidar_pointcloud'  # X3: the robot's HAL topic (SDK 5.4.1)
 
 
 def generate_launch_description():
@@ -85,6 +86,16 @@ def generate_launch_description():
         Node(
             package='ros_gz_bridge', executable='parameter_bridge', name='velocity_bridge', output='screen',
             arguments=['/model/x2_ultra/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist'],
+        ),
+        # 8. X3: chest LiDAR cloud, on the topic, QoS and frame the robot's HAL uses (SDK 5.4.1):
+        #    RELIABLE + TRANSIENT_LOCAL, frame lidar_chest_front (set in the model), 10 Hz.
+        Node(
+            package='ros_gz_bridge', executable='parameter_bridge', name='lidar_bridge', output='screen',
+            arguments=['/lidar_chest_front/points@sensor_msgs/msg/PointCloud2[ignition.msgs.PointCloudPacked',
+                       '--ros-args', '-r', f'/lidar_chest_front/points:={LIDAR_TOPIC}',
+                       '-p', f'qos_overrides.{LIDAR_TOPIC}.publisher.reliability:=reliable',
+                       '-p', f'qos_overrides.{LIDAR_TOPIC}.publisher.durability:=transient_local'],
+            parameters=[{'use_sim_time': True}],
         ),
         # 7. X2: our nodes, the same launch file as on the robot.
         IncludeLaunchDescription(

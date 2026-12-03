@@ -41,6 +41,9 @@ OUT ?= arrival_baseline
 OX ?= 5.5
 OY ?= 1.3
 # Map -> world: the map origin is the spawn point (X, Y).
+# X3: test box position, in the world: 1.5 m ahead and 0.4 m to the left of the spawn point
+BX = $(shell awk 'BEGIN{print $(X) + 1.5}')
+BY = $(shell awk 'BEGIN{print $(Y) + 0.4}')
 OBS_X = $(shell awk 'BEGIN{print $(OX) + ($(X))}')
 OBS_Y = $(shell awk 'BEGIN{print $(OY) + ($(Y))}')
 
@@ -108,9 +111,15 @@ sim: stop  ## X1: the X2 Ultra standing in the House world (Gazebo Fortress). GU
 teleop:    ## X2: drive the X2 with the keyboard (Twist on /cmd_vel; Shift+J/L: sideways)
 	$(call ROS,ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args \
 	  -p speed:=0.3 -p turn:=0.5 -p use_sim_time:=true)
+lidar-info: ## X3: show the LiDAR cloud's publisher and its QoS (make sim must be running)
+	$(call ROS,ros2 topic info -v /aima/hal/sensor/lidar_chest_front/lidar_pointcloud | grep -E "Node name|Reliability|Durability|count")
+box:       ## X3: put a 0.3 m box 1.5 m ahead and 0.4 m left of the spawn point (BX= BY= to move it); make sim must be running
+	$(call ROS,ros2 run ros_gz_sim create -world default -file /ws/config/obstacle_box.sdf -name box -x $(BX) -y $(BY) -z 0.25)
+box-clear: ## X3: remove the test box
+	$(call ROS,ign service -s /world/default/remove --reqtype ignition.msgs.Entity --reptype ignition.msgs.Boolean --timeout 3000 --req "name: \"box\" type: MODEL")
 mc-echo:   ## X2: show the commands the adapter sends to AgiBot's motion controller (make sim must be running)
 	$(call ROS,ros2 topic echo --qos-reliability best_effort /aima/mc/locomotion/velocity)
-rviz:      ## X1: RViz with the X2 model and its frames, fixed frame base_footprint
+rviz:      ## X3: RViz with the X2 model, its frames, the LiDAR cloud and /scan (fixed frame base_footprint)
 	$(call ROS,rviz2 -d /ws/config/view.rviz --ros-args -p use_sim_time:=true)
 ws:        ## X2: build our ROS 2 packages (src/x2_nav, src/aimdk_msgs) with colcon
 	$(call ROS,colcon build --symlink-install)

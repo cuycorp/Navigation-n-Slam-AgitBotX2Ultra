@@ -1,14 +1,17 @@
-# Claude Code environment (local only, never committed)
-.claude/
-CLAUDE.md
+# Claude Code environment: the project setup (.claude/: CLAUDE.md, rules, skills, agents) is committed;
+# machine-specific files are not.
+.claude/settings.local.json
 CLAUDE.local.md
 .mcp.json
 
 # Personal editor setup (progress-note form)
 .vscode/
 
-# Working documents (local only for now). The report must be committed before hand-in.
-docs/
+# Working documents are committed (plans, decisions, notes, report), except third-party or unrelated files.
+docs/assignment/Technical_homework_Navigation_SLAM_internship.pdf
+docs/ACT.pdf
+docs/pitch/
+docs/robotics-market/
 
 # colcon build output (T2 onward)
 build/

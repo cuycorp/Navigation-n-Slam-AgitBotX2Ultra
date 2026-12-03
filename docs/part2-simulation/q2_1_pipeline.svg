@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b3b3b"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2a78d6"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d0581f"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#3b3b3b;stroke-width:1.6}
+      .sim{fill:#eef3fb;stroke:#2a78d6;stroke-width:1.6}
+      .ours{fill:#fff4ec;stroke:#d0581f;stroke-width:1.8}
+      .file{fill:#f4f4f2;stroke:#8a8a86;stroke-width:1.2}
+      .t{font-size:15px;font-weight:bold;fill:#1b1b1a}
+      .s{font-size:12px;fill:#3d3d3a}
+      .lab{font-size:12px;fill:#1b1b1a;font-family:DejaVu Sans Mono, monospace}
+      .lab2{font-size:11px;fill:#55554f}
+      .ln{stroke:#3b3b3b;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lb{stroke:#2a78d6;stroke-width:1.6;fill:none;marker-end:url(#ab)}
+      .lo{stroke:#d0581f;stroke-width:1.8;fill:none;marker-end:url(#ao)}
+      .dash{stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="1500" height="980" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="bold" fill="#1b1b1a">Q2.1 mapping pipeline (make mapping GUI=0  →  make auto-map  →  make save-map)</text>
+  <text x="30" y="64" class="s">All inside the Docker container (ROS 2 Jazzy). Orange: our code and configuration. Blue: the simulator. Arrows: topics (monospace) or files.</text>
+
+  <!-- 1. Gazebo -->
+  <rect x="30" y="110" width="300" height="300" rx="10" class="sim"/>
+  <text x="48" y="138" class="t">1. Gazebo Harmonic</text>
+  <text x="48" y="158" class="s">worlds/house.world (4 ms physics step)</text>
+  <rect x="48" y="175" width="264" height="58" rx="6" class="box"/>
+  <text x="60" y="198" class="t" font-size="13">LiDAR (LDS-01 model)</text>
+  <text x="60" y="218" class="s">360 beams · 5 Hz · 0.12–3.5 m</text>
+  <rect x="48" y="245" width="264" height="58" rx="6" class="box"/>
+  <text x="60" y="268" class="t" font-size="13">DiffDrive plugin</text>
+  <text x="60" y="288" class="s">wheels → odometry, odom→base_footprint</text>
+  <rect x="48" y="315" width="264" height="40" rx="6" class="box"/>
+  <text x="60" y="340" class="t" font-size="13">Simulation clock</text>
+  <text x="48" y="390" class="s">Burger spawned at (−2.0, −0.5) = map origin</text>
+
+  <!-- 2. Bridge -->
+  <rect x="420" y="110" width="200" height="300" rx="10" class="sim"/>
+  <text x="438" y="138" class="t">2. ros_gz_bridge</text>
+  <text x="438" y="158" class="s">Gazebo ⇄ ROS 2 topics</text>
+  <text x="438" y="178" class="s">(turtlebot3_gazebo's</text>
+  <text x="438" y="194" class="s">burger_bridge.yaml)</text>
+  <line x1="312" y1="204" x2="418" y2="204" class="lb"/>
+  <line x1="312" y1="274" x2="418" y2="274" class="lb"/>
+  <line x1="312" y1="335" x2="418" y2="335" class="lb"/>
+  <line x1="418" y1="380" x2="312" y2="300" class="lb"/>
+  <text x="345" y="352" class="lab2">/cmd_vel</text>
+
+  <!-- 3. robot_state_publisher -->
+  <rect x="420" y="470" width="200" height="110" rx="10" class="box"/>
+  <text x="438" y="498" class="t">3. robot_state_</text>
+  <text x="438" y="516" class="t">publisher</text>
+  <text x="438" y="538" class="s">Burger URDF →</text>
+  <text x="438" y="556" class="s">base_footprint→base_scan</text>
+  <path d="M520,410 L520,468" class="ln"/>
+  <text x="528" y="446" class="lab">/joint_states</text>
+
+  <!-- Topics bus -->
+  <line x1="620" y1="170" x2="700" y2="170" class="ln"/><text x="626" y="162" class="lab">/scan</text>
+  <line x1="620" y1="235" x2="700" y2="235" class="ln"/><text x="626" y="227" class="lab">/odom</text>
+  <line x1="620" y1="300" x2="700" y2="300" class="ln"/><text x="626" y="292" class="lab">/tf</text>
+  <line x1="620" y1="360" x2="700" y2="360" class="ln"/><text x="626" y="352" class="lab">/clock</text>
+  <line x1="620" y1="525" x2="700" y2="525" class="ln"/><text x="626" y="517" class="lab">/tf_static</text>
+  <rect x="700" y="140" width="34" height="410" rx="6" fill="#efefec" stroke="#8a8a86"/>
+  <text x="723" y="345" class="s" transform="rotate(-90 723 345)" text-anchor="middle">ROS 2 topics (DDS)</text>
+
+  <!-- 4. auto_map -->
+  <rect x="820" y="110" width="320" height="170" rx="10" class="ours"/>
+  <text x="838" y="138" class="t">4. auto_map  (make auto-map)</text>
+  <text x="838" y="160" class="s">src/x2_nav/x2_nav/auto_map.py · 20 Hz</text>
+  <text x="838" y="182" class="s">route D.1: rounded corners, ramped turns</text>
+  <text x="838" y="202" class="s">safety stop: anything &lt; 0.2 m ahead</text>
+  <text x="838" y="222" class="s">or: make teleop (keyboard) instead</text>
+  <rect x="838" y="236" width="230" height="30" rx="4" class="file"/>
+  <text x="848" y="256" class="lab">config/map_route.yaml</text>
+  <line x1="734" y1="165" x2="818" y2="165" class="ln"/><text x="742" y="158" class="lab2">/scan, /odom</text>
+  <path d="M820,262 C760,262 760,420 620,395" class="lo"/>
+  <text x="628" y="470" class="lab" fill="#d0581f">/cmd_vel</text>
+  <text x="628" y="485" class="lab2">TwistStamped</text>
+
+  <!-- 5. slam_toolbox -->
+  <rect x="820" y="330" width="320" height="230" rx="10" class="ours"/>
+  <text x="838" y="358" class="t">5. slam_toolbox (online async)</text>
+  <text x="838" y="380" class="s">scan matching: each new scan vs. recent ones</text>
+  <text x="838" y="400" class="s">pose graph: one node every 0.2 m / 0.2 rad</text>
+  <text x="838" y="420" class="s">loop closure: match near old poses (≤ 3 m)</text>
+  <text x="838" y="440" class="s">→ Ceres re-optimises the whole graph</text>
+  <text x="838" y="460" class="s">occupancy grid 5 cm, free after ≥ 2 beams</text>
+  <rect x="838" y="476" width="200" height="30" rx="4" class="file"/>
+  <text x="848" y="496" class="lab">config/slam.yaml</text>
+  <text x="838" y="540" class="s">launch/mapping.launch.py starts 1–3, 5, 6</text>
+  <line x1="734" y1="420" x2="818" y2="420" class="ln"/><text x="740" y="440" class="lab2">/scan + TF</text>
+
+  <!-- outputs of slam -->
+  <line x1="1140" y1="370" x2="1230" y2="370" class="ln"/><text x="1146" y="362" class="lab">/map</text>
+  <path d="M980,560 L980,605 L717,605 L717,552" class="ln dash"/>
+  <text x="728" y="625" class="lab">/tf  map→odom  (the drift correction)</text>
+
+  <!-- 6. RViz -->
+  <rect x="1230" y="110" width="240" height="140" rx="10" class="box"/>
+  <text x="1248" y="138" class="t">6. RViz</text>
+  <text x="1248" y="160" class="s">config/mapping.rviz</text>
+  <text x="1248" y="180" class="s">fixed frame: map</text>
+  <text x="1248" y="200" class="s">shows: map, scan, robot</text>
+  <path d="M1250,370 L1300,250" class="ln"/>
+
+  <!-- 7. save -->
+  <rect x="1230" y="300" width="240" height="290" rx="10" class="ours"/>
+  <text x="1248" y="328" class="t">7. make save-map</text>
+  <text x="1248" y="350" class="s">at the end of the route</text>
+  <text x="1248" y="376" class="s">a) map_saver_cli (Nav2)</text>
+  <text x="1248" y="392" class="s">    reads /map →</text>
+  <rect x="1248" y="402" width="200" height="50" rx="4" class="file"/>
+  <text x="1258" y="422" class="lab">maps/house.pgm</text>
+  <text x="1258" y="442" class="lab">maps/house.yaml</text>
+  <text x="1248" y="476" class="s">b) service /slam_toolbox/</text>
+  <text x="1248" y="492" class="s">    serialize_map →</text>
+  <rect x="1248" y="502" width="200" height="50" rx="4" class="file"/>
+  <text x="1258" y="522" class="lab">maps/house.posegraph</text>
+  <text x="1258" y="542" class="lab">maps/house.data</text>
+  <text x="1248" y="574" class="s">→ used by Nav2 in Q3</text>
+
+  <!-- TF tree -->
+  <rect x="30" y="640" width="1440" height="150" rx="10" fill="#fafaf8" stroke="#c9c9c4"/>
+  <text x="48" y="668" class="t">TF tree (who publishes each link)</text>
+  <g font-size="14">
+    <rect x="60" y="700" width="110" height="40" rx="6" class="box"/><text x="115" y="726" text-anchor="middle" class="lab">map</text>
+    <rect x="390" y="700" width="110" height="40" rx="6" class="box"/><text x="445" y="726" text-anchor="middle" class="lab">odom</text>
+    <rect x="720" y="700" width="160" height="40" rx="6" class="box"/><text x="800" y="726" text-anchor="middle" class="lab">base_footprint</text>
+    <rect x="1010" y="700" width="120" height="40" rx="6" class="box"/><text x="1070" y="726" text-anchor="middle" class="lab">base_link</text>
+    <rect x="1260" y="700" width="120" height="40" rx="6" class="box"/><text x="1320" y="726" text-anchor="middle" class="lab">base_scan</text>
+  </g>
+  <line x1="170" y1="720" x2="388" y2="720" class="lo"/><text x="180" y="760" class="s">slam_toolbox (corrects drift)</text>
+  <line x1="500" y1="720" x2="718" y2="720" class="lb"/><text x="508" y="760" class="s">Gazebo DiffDrive, via bridge</text>
+  <line x1="880" y1="720" x2="1008" y2="720" class="ln"/><text x="888" y="760" class="s">robot_state_publisher</text>
+  <line x1="1130" y1="720" x2="1258" y2="720" class="ln"/><text x="1138" y="760" class="s">robot_state_publisher</text>
+  <text x="48" y="780" class="lab2">Everything uses the simulation clock (/clock, use_sim_time: true).</text>
+
+  <!-- Steps -->
+  <text x="30" y="830" class="t">Order of use</text>
+  <text x="30" y="856" class="s">1. make mapping GUI=0   → starts Gazebo, bridge, robot_state_publisher, slam_toolbox, RViz (boxes 1, 2, 3, 5, 6)</text>
+  <text x="30" y="878" class="s">2. make auto-map        → drives route D.1, 153 waypoints (box 4); slam_toolbox builds the map as the robot moves</text>
+  <text x="30" y="900" class="s">3. make save-map        → writes the four files in maps/ (box 7)</text>
+  <text x="30" y="922" class="s">4. Ctrl+C in the first terminal → stops everything</text>
+</svg>

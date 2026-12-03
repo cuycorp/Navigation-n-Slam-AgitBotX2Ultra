@@ -1,5 +1,5 @@
 # X1: RViz view of the X2 Ultra: its model and its 42 frames, seen from the side.
-# Opened by `make rviz`. Later slices add the LiDAR (X3) and odometry (X4) displays.
+# X3: the chest LiDAR cloud (coloured by height) and /scan (red). Opened by `make rviz`. X4 adds odometry.
 # To change it: adjust the view in RViz, then File > Save Config (Ctrl+S).
 Panels:
   - Class: rviz_common/Displays
@@ -37,6 +37,36 @@ Visualization Manager:
       Show Names: true
       Marker Scale: 0.3
       Value: true
+    - Class: rviz_default_plugins/PointCloud2
+      Name: LiDAR cloud
+      Enabled: true
+      Color Transformer: AxisColor
+      Axis: Z
+      Use Fixed Frame: true
+      Style: Points
+      Size (Pixels): 2
+      Decay Time: 0
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /aima/hal/sensor/lidar_chest_front/lidar_pointcloud
+      Value: true
+    - Class: rviz_default_plugins/LaserScan
+      Name: Scan
+      Enabled: true
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+      Style: Spheres
+      Size (m): 0.05
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /scan
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -53,12 +83,12 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/Orbit
       Name: Current View
-      Distance: 2.5
+      Distance: 6.0
       Focal Point:
         X: 0
         Y: 0
         Z: 0.6
-      Pitch: 0.2
+      Pitch: 0.6
       Yaw: 0.6
       Target Frame: base_footprint
       Value: Orbit (rviz)

@@ -1,0 +1,16 @@
+[INFO] [1794419331.014844789] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1794419331.014969189] [map_saver]: Creating
+[INFO] [1794419331.015055943] [map_saver]: Configuring
+[INFO] [1794419331.019783444] [map_saver]: Saving map from 'map' topic to '/ws/docs/part2-simulation/route_options/maps/option_D1' file
+[WARN] [1794419331.019821661] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1794419331.019834632] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [1794419333.535589008] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [1794419333.535634042] [map_io]: Received a 299 X 210 map @ 0.05 m/pix
+[INFO] [1794419333.563177605] [map_io]: Writing map occupancy data to /ws/docs/part2-simulation/route_options/maps/option_D1.pgm
+[INFO] [1794419333.563818207] [map_io]: Writing map metadata to /ws/docs/part2-simulation/route_options/maps/option_D1.yaml
+[INFO] [1794419333.563920020] [map_io]: Map saved
+[INFO] [1794419333.563931550] [map_saver]: Map saved successfully
+[INFO] [1794419333.564807378] [map_saver]: Destroying
